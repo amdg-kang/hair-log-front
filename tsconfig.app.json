@@ -1,0 +1,71 @@
+// 브라우저 코드(src/)의 TypeScript 설정
+// TypeScript 는 타입 검사만 하고, 실제 변환과 묶기는 Vite 가 한다
+
+{
+  "compilerOptions": {
+    // 증분 빌드 정보 파일의 위치. 다음 검사 때 바뀐 파일만 다시 검사한다
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+
+    // 사용할 수 있는 JavaScript 문법의 기준 버전
+    "target": "es2023",
+
+    // 사용할 수 있는 내장 API 의 타입: ES2023 표준 + 브라우저(DOM)
+    "lib": ["ES2023", "DOM"],
+
+    // 모듈 방식: import / export 를 그대로 둔다 (묶는 일은 Vite 가 한다)
+    "module": "esnext",
+
+    // 전역으로 불러올 타입: import.meta.env, CSS·이미지 import 의 타입
+    "types": ["vite/client"],
+
+    // .css 처럼 TypeScript 가 모르는 확장자의 타입 선언 파일을 허용
+    "allowArbitraryExtensions": true,
+
+    // 라이브러리의 타입 선언 파일(.d.ts)은 검사하지 않는다 (검사 속도)
+    "skipLibCheck": true,
+
+    // ----- 번들러(Vite) 방식 -----
+
+    // import 경로를 번들러와 같은 방식으로 찾는다 (확장자 생략 가능)
+    "moduleResolution": "bundler",
+
+    // import 경로에 .ts, .tsx 확장자를 써도 된다
+    "allowImportingTsExtensions": true,
+
+    // 타입만 가져올 때는 import type 으로 써야 한다. 빌드 결과에서 확실히 지워지게 한다
+    "verbatimModuleSyntax": true,
+
+    // import / export 가 없는 파일도 모듈로 본다 (전역 변수 충돌 방지)
+    "moduleDetection": "force",
+
+    // 결과 파일(.js)을 만들지 않는다. 타입 검사만 한다
+    "noEmit": true,
+
+    // JSX 변환 방식. 파일마다 import React 를 쓰지 않아도 된다
+    "jsx": "react-jsx",
+
+    // ----- 경로 별칭 -----
+
+    // @/ 를 src/ 로 읽는다. vite.config.ts 의 resolve.alias 와 같아야 한다
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+
+    // ----- 코드 검사 -----
+
+    // 쓰지 않는 지역 변수가 있으면 에러
+    "noUnusedLocals": true,
+
+    // 쓰지 않는 함수 인자가 있으면 에러
+    "noUnusedParameters": true,
+
+    // 지우기만 하면 JavaScript 가 되는 문법만 허용한다. enum, namespace, 생성자 인자의 public/private 선언은 쓸 수 없다
+    "erasableSyntaxOnly": true,
+
+    // switch 의 case 에서 break 를 빠뜨려 다음 case 로 넘어가면 에러
+    "noFallthroughCasesInSwitch": true
+  },
+
+  // 검사 대상 폴더
+  "include": ["src"]
+}

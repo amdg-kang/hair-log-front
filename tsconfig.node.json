@@ -1,0 +1,55 @@
+// Node.js 에서 실행되는 설정 파일(vite.config.ts)의 TypeScript 설정
+// 각 항목의 뜻은 tsconfig.app.json 과 같다. 다른 부분만 설명한다
+
+{
+  "compilerOptions": {
+    // 증분 빌드 정보 파일의 위치. 다음 검사 때 바뀐 파일만 다시 검사한다
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",
+
+    // 사용할 수 있는 JavaScript 문법의 기준 버전
+    "target": "es2023",
+
+    // 사용할 수 있는 내장 API 의 타입: ES2023 표준만. 브라우저(DOM)는 없다
+    "lib": ["ES2023"],
+
+    // 전역으로 불러올 타입: Node.js API (fs, process 등)
+    "types": ["node"],
+
+    // 라이브러리의 타입 선언 파일(.d.ts)은 검사하지 않는다 (검사 속도)
+    "skipLibCheck": true,
+
+    // ----- 모듈 방식 -----
+
+    // 모듈을 Node.js 와 같은 방식으로 찾는다
+    "module": "nodenext",
+
+    // import 경로에 .ts, .tsx 확장자를 써도 된다
+    "allowImportingTsExtensions": true,
+
+    // 타입만 가져올 때는 import type 으로 써야 한다
+    "verbatimModuleSyntax": true,
+
+    // import / export 가 없는 파일도 모듈로 본다
+    "moduleDetection": "force",
+
+    // 결과 파일(.js)을 만들지 않는다. 타입 검사만 한다
+    "noEmit": true,
+
+    // ----- 코드 검사 -----
+
+    // 쓰지 않는 지역 변수가 있으면 에러
+    "noUnusedLocals": true,
+
+    // 쓰지 않는 함수 인자가 있으면 에러
+    "noUnusedParameters": true,
+
+    // 지우기만 하면 JavaScript 가 되는 문법만 허용한다 (enum, namespace 등 금지)
+    "erasableSyntaxOnly": true,
+
+    // switch 의 case 에서 break 를 빠뜨려 다음 case 로 넘어가면 에러
+    "noFallthroughCasesInSwitch": true
+  },
+
+  // 검사 대상 파일
+  "include": ["vite.config.ts"]
+}

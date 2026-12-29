@@ -1,0 +1,16 @@
+// TypeScript 설정의 시작점. 실제 설정은 아래 두 파일에 나눠져 있다
+// 실행 환경이 달라서 나눈다. src/ 는 브라우저에서, vite.config.ts 는 Node.js 에서 실행된다
+
+{
+  // 이 파일이 직접 검사하는 파일은 없다
+  "files": [],
+
+  // npm run build 의 tsc -b 가 아래 설정을 차례로 검사한다
+  "references": [
+    // 브라우저 코드 (src/)
+    { "path": "./tsconfig.app.json" },
+
+    // Node.js 에서 실행되는 설정 파일 (vite.config.ts)
+    { "path": "./tsconfig.node.json" }
+  ]
+}

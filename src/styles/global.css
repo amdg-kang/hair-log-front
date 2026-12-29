@@ -1,0 +1,119 @@
+/**
+ * 전역 스타일을 정의한다. 스타일은 컴포넌트에서 Tailwind 클래스로 쓰고, 이 파일에는 모든 화면에 걸리는 것만 둔다.
+ *
+ * Tailwind가 기본 초기화(preflight)를 함께 넣으므로 별도의 reset.css는 두지 않는다.
+ * 글꼴(--font-sans)과 줄 간격(1.5)도 preflight가 html에 적용한다.
+ */
+@import "tailwindcss";
+@import "./theme.css";
+
+/*
+ * 화면 폭 클래스(sm:, md:, lg:, xl:, 2xl:)는 Tailwind의 기준 폭(--breakpoint-*)에서 적용하되, 모바일 미리보기(data-device="mobile") 안에서는 적용하지 않음.
+ * 가이드 예제의 모바일 상자는 PC 화면 안에 그려져 화면 폭으로는 모바일인지 알 수 없기 때문.
+ * 스크립트로 PC·모바일을 나눌 때는 useDevice()를 써야 이 상자를 모바일로 봄
+ */
+@custom-variant sm {
+  @media (width >= --theme(--breakpoint-sm)) {
+    &:not([data-device="mobile"] *) {
+      @slot;
+    }
+  }
+}
+
+@custom-variant md {
+  @media (width >= --theme(--breakpoint-md)) {
+    &:not([data-device="mobile"] *) {
+      @slot;
+    }
+  }
+}
+
+@custom-variant lg {
+  @media (width >= --theme(--breakpoint-lg)) {
+    &:not([data-device="mobile"] *) {
+      @slot;
+    }
+  }
+}
+
+@custom-variant xl {
+  @media (width >= --theme(--breakpoint-xl)) {
+    &:not([data-device="mobile"] *) {
+      @slot;
+    }
+  }
+}
+
+@custom-variant 2xl {
+  @media (width >= --theme(--breakpoint-2xl)) {
+    &:not([data-device="mobile"] *) {
+      @slot;
+    }
+  }
+}
+
+/*
+ * 전역 규칙은 반드시 @layer base 안에 작성.
+ * 레이어 밖에 쓴 규칙은 Tailwind 클래스보다 우선하므로, 클래스를 붙여도 바뀌지 않음.
+ */
+@layer base {
+  body {
+    color: var(--color-text);
+    background: var(--color-bg);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /*
+   * 모든 스크롤바를 얇게, 옅은 회색 막대와 투명한 바탕으로 둠.
+   * 스크롤바를 숨기는 곳(메뉴 탭 줄 등)은 클래스(scrollbar-width: none)가 이 규칙보다 우선함
+   */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border-strong) transparent;
+  }
+
+  /*
+   * 마우스·트랙패드가 하나도 없는 기기(휴대폰, 태블릿)는 스크롤바를 숨김. 손가락으로 밀어 스크롤하므로 막대가 필요 없음.
+   * 화면 폭으로 나누지 않음. 창을 좁게 줄인 PC나 마우스를 연결한 태블릿에서는 스크롤바를 남겨 끌 수 있게 함
+   */
+  @media not all and (any-pointer: fine) {
+    * {
+      scrollbar-width: none;
+    }
+
+    /* scrollbar-width를 모르는 옛 Safari(18.2 미만)용 */
+    *::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  /*
+   * 누를 수 있는 요소는 손가락 커서.
+   * Tailwind 4부터 버튼의 기본 커서가 화살표라 직접 지정함. 비활성 요소는 화살표 그대로 둠
+   */
+  button:not(:disabled),
+  [role="button"],
+  [role="tab"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+/*
+ * 접고 펴는 영역. 높이가 부드럽게 바뀜 → collapsible, 펼친 상태에 collapsible-open을 더함.
+ * 내용 높이를 몰라도 움직이도록 grid 행 높이(0fr ↔ 1fr)를 바꿈. 자식은 하나로 감싸야 함
+ */
+@utility collapsible {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+
+  & > * {
+    min-height: 0;
+    overflow: hidden;
+  }
+}
+
+/* 펼친 접고 펴는 영역 */
+@utility collapsible-open {
+  grid-template-rows: 1fr;
+}

@@ -1,0 +1,202 @@
+/**
+ * 디자인 토큰을 정의한다. 여기에 넣은 값은 Tailwind 클래스가 된다.
+ *
+ *   --color-primary  →  bg-primary, text-primary, border-primary
+ *   --radius-control →  rounded-control
+ *   --text-control   →  text-control
+ *
+ * 간격, 둥근 모서리, 글자 크기는 Tailwind 기본값을 쓴다. (p-4 = 16px, rounded-lg = 8px)
+ * 기본값에 없는 값이 필요할 때만 여기에 추가한다.
+ */
+@theme {
+  /* 기본 글자색 */
+  --color-text: #161a2e;
+  /* 보조 글자색 */
+  --color-text-muted: #555c75;
+  /* 가장 옅은 글자색. 메뉴 그룹 제목, 단축키 안내 */
+  --color-text-subtle: #9098ae;
+  /* 화면 배경색 */
+  --color-bg: #f4f5fa;
+  /* 카드, 창, 버튼처럼 배경 위에 올라가는 면의 색 */
+  --color-surface: #ffffff;
+  /* 면 위에서 살짝 들어가 보이는 색. 메뉴에 마우스를 올렸을 때, 빠른 이동 칸 */
+  --color-surface-soft: #f7f8fb;
+  /* 마우스를 올렸을 때 진해지는 면의 색 */
+  --color-surface-strong: #eef0f6;
+  /* 테두리색 */
+  --color-border: #e8eaf1;
+  /* 마우스를 올렸을 때의 테두리색 */
+  --color-border-strong: #d8dbe6;
+
+  /* 기본 강조색 */
+  --color-primary: #5160f0;
+  /* 기본 강조색에 마우스를 올렸을 때 */
+  --color-primary-hover: #4150e0;
+  /* 연한 강조 바탕 */
+  --color-primary-soft: #eef0ff;
+  /* 연한 강조 바탕에 마우스를 올렸을 때 */
+  --color-primary-soft-hover: #e2e5ff;
+  /* 연한 바탕 위의 강조 글자색 */
+  --color-primary-ink: #2f3bb8;
+
+  /* 삭제처럼 되돌리기 어려운 작업의 색 */
+  --color-danger: #ef5468;
+  /* 위험 색의 연한 바탕 */
+  --color-danger-soft: #fdecee;
+  /* 위험 색의 글자색, 채운 버튼에 마우스를 올렸을 때 */
+  --color-danger-ink: #cf3349;
+
+  /* 성공을 알리는 색 (알림·확인창 type S) */
+  --color-success: #12b393;
+  /* 성공 색의 연한 바탕 */
+  --color-success-soft: #e4f6f1;
+  /* 성공 색의 글자색 */
+  --color-success-ink: #0b8a71;
+
+  /* 주의를 알리는 색 (알림·확인창 type W) */
+  --color-warning: #ee9b14;
+  /* 주의 색의 연한 바탕 */
+  --color-warning-soft: #fff3df;
+  /* 주의 색의 글자색 */
+  --color-warning-ink: #b06d05;
+
+  /* 뜻 없이 구분만 하는 보라색. 배지의 등급(VIP) */
+  --color-violet: #8b5cf6;
+  /* 보라색의 연한 바탕 */
+  --color-violet-soft: #f2edff;
+  /* 보라색의 글자색 */
+  --color-violet-ink: #6a3cdc;
+
+  /* 뜻 없이 구분만 하는 하늘색. 배지의 등급(실버) */
+  --color-sky: #3a9ff0;
+  /* 하늘색의 연한 바탕 */
+  --color-sky-soft: #e7f3fe;
+  /* 하늘색의 글자색 */
+  --color-sky-ink: #1d78c4;
+
+  /* 토스트의 짙은 바탕 */
+  --color-toast: #1a1e35;
+  /* 토스트 바탕 위의 정보 아이콘 색 (토스트 type I) */
+  --color-toast-info: #a5b4fc;
+  /* 토스트 바탕 위의 성공 아이콘 색 (토스트 type S) */
+  --color-toast-success: #5eead4;
+  /* 토스트 바탕 위의 주의 아이콘 색 (토스트 type W) */
+  --color-toast-warning: #fcd34d;
+  /* 토스트 바탕 위의 위험 아이콘 색 (토스트 type D) */
+  --color-toast-danger: #fda4af;
+
+  /* 툴팁의 짙은 바탕. 토스트·코드 상자의 남색과 달리 푸른 기가 없는 무채색 */
+  --color-tooltip: #18181b;
+
+  /* 코드 상자의 짙은 바탕 */
+  --color-code: #1a1e35;
+  /* 코드 상자의 구분선 */
+  --color-code-line: #2c3150;
+  /* 코드의 기본 글자색 */
+  --color-code-text: #e4e7f7;
+  /* 코드의 주석, 줄 번호처럼 옅은 글자색 */
+  --color-code-muted: #8189ad;
+  /* 코드의 예약어 (import, return) */
+  --color-code-keyword: #c4a7ff;
+  /* 코드의 문자열 */
+  --color-code-string: #9be5b4;
+  /* 코드의 JSX 태그 이름 */
+  --color-code-tag: #7cc4ff;
+  /* 코드의 JSX 속성 이름 */
+  --color-code-attr: #f6c177;
+  /* 코드의 숫자, true, false */
+  --color-code-number: #f7a17c;
+
+  /* 달력의 토요일 글자색 */
+  --color-saturday: #3a6ee8;
+  /* 달력의 일요일·공휴일 글자색 */
+  --color-holiday: #e5475c;
+  /* 달력의 대체공휴일 꼬리표 바탕 */
+  --color-holiday-soft: #fdecee;
+
+  /* 창 뒤의 화면을 어둡게 덮는 색 */
+  --color-scrim: rgb(22 26 46 / 0.3);
+
+  /* 입력칸, 버튼처럼 조작하는 요소의 둥근 모서리 */
+  --radius-control: 11px;
+  /* 알림창, 확인창, 업무 팝업의 둥근 모서리 */
+  --radius-layer: 22px;
+  /* 알림·확인창 아이콘 상자의 둥근 모서리 */
+  --radius-layer-icon: 14px;
+  /* 목록 그리드처럼 화면 안에 놓는 카드의 둥근 모서리 */
+  --radius-card: 22px;
+
+  /* 버튼 글자 크기 */
+  --text-control: 13.5px;
+  /* 아주 작은 버튼 글자 크기 */
+  --text-control-xs: 12px;
+  /* 작은 버튼 글자 크기 */
+  --text-control-sm: 12.5px;
+  /* 아주 큰 버튼 글자 크기 */
+  --text-control-xl: 15px;
+  /* 알림창, 확인창, 업무 팝업의 제목 글자 크기 */
+  --text-layer-title: 17px;
+  /* 알림·확인창의 본문 글자 크기 */
+  --text-layer-body: 13.5px;
+  /* 배지 글자 크기 */
+  --text-badge: 11.5px;
+  /* 목록 그리드 본문 글자 크기 */
+  --text-grid: 13.5px;
+  /* 목록 그리드 제목 글자 크기 */
+  --text-grid-title: 15.5px;
+  /* 달력 칸의 공휴일 이름 글자 크기. 칸 너비에 4자까지 들어감 */
+  --text-calendar-holiday: 10px;
+
+  /* 카드, 흰 버튼의 얕은 그림자. Tailwind 기본 shadow-sm을 덮어쓰지 않도록 이름을 따로 지정 */
+  --shadow-surface: 0 1px 2px rgb(22 26 46 / 0.04);
+  /* 기본 강조색으로 채운 버튼의 그림자 */
+  --shadow-primary:
+    0 6px 16px -7px rgb(81 96 240 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.18);
+  /* 화면 위에 떠 있는 창의 그림자. Tailwind 기본 shadow-lg를 덮어쓰지 않도록 이름을 따로 지정 */
+  --shadow-layer: 0 28px 70px -18px rgb(30 36 90 / 0.32);
+
+  /* 기본 글꼴 */
+  --font-sans: system-ui, "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
+  /* 고정폭 글꼴 */
+  --font-mono: ui-monospace, Consolas, monospace;
+
+  /* 창이 나타날 때 서서히 보이는 효과 → animate-fade-in */
+  --animate-fade-in: fade-in 0.15s ease-out;
+  /* 창이 위에서 살짝 내려오며 나타나는 효과 → animate-pop */
+  --animate-pop: pop 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* 모바일 시트가 아래에서 올라오는 효과 → animate-sheet-up */
+  --animate-sheet-up: sheet-up 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  /* 바로가기로 옮겨 간 곳을 잠깐 강조하는 효과 → animate-flash */
+  --animate-flash: flash 1.4s ease-out;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(-8px) scale(0.98);
+    }
+  }
+
+  @keyframes sheet-up {
+    from {
+      transform: translateY(100%);
+    }
+  }
+
+  @keyframes flash {
+    from {
+      background-color: var(--color-warning-soft);
+    }
+  }
+}
+
+/* PC로 보는 화면 폭(Tailwind의 lg). 스크립트(layoutStore → useDevice)도 이 값을 읽으므로 쓰지 않아도 CSS 변수로 늘 내보냄(static) */
+@theme static {
+  --breakpoint-lg: 64rem;
+}
