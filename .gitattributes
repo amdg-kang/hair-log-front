@@ -1,5 +1,5 @@
 # Git이 파일을 다루는 방식 설정 (줄바꿈, 바이너리 구분)
-# 루트 aws 저장소의 .gitattributes는 이 저장소(aws-front)에 적용되지 않으므로 따로 둔다.
+# 루트 hair-log 저장소의 .gitattributes는 이 저장소(hair-log-front)에 적용되지 않으므로 따로 둔다.
 
 # 텍스트 파일은 Git이 자동으로 판별하고, 저장소와 작업 폴더 모두 줄바꿈을 LF로 통일한다
 * text=auto eol=lf

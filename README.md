@@ -26,7 +26,7 @@ React + Vite + TypeScript 프로젝트입니다.
 | `npm run format`       | 전체 파일 포맷                                       |
 | `npm run format:check` | 포맷 검사                                            |
 
-- 로컬 실행은 루트에서 `.\start-aws.ps1`을 쓰는 것이 편합니다.
+- 로컬 실행은 루트에서 `.\start-hair-log.ps1`을 쓰는 것이 편합니다.
 - 작업을 마치면 `npm run build:prod`, `npm run lint`, `npm run format:check`가 모두 통과해야 합니다.
 
 ## 이 파일은 어디에 두나
