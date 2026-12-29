@@ -15,6 +15,15 @@ import { GuideNote, GuideTable } from "@/features/guide/GuideTable";
 const CLONE_CODE = `git clone --recurse-submodules https://github.com/amdg-kang/aws.git workspace_aws
 cd workspace_aws`;
 
+/** 로컬 HTTPS 인증서를 만드는 명령 */
+const CERT_CODE = String.raw`winget install --id FiloSottile.mkcert -e
+mkcert -install
+New-Item -ItemType Directory -Force front\certs
+mkcert -cert-file front\certs\local.hair-log.kr.pem -key-file front\certs\local.hair-log.kr-key.pem local.hair-log.kr localhost 127.0.0.1 ::1`;
+
+/** hosts 파일에 로컬 도메인을 등록하는 명령 */
+const HOSTS_CODE = String.raw`Add-Content -LiteralPath "$env:SystemRoot\System32\drivers\etc\hosts" -Encoding ascii -Value "", "127.0.0.1 local.hair-log.kr"`;
+
 /** 실행 정책을 바꾸는 명령. 스크립트를 실행할 수 없다는 오류가 날 때 한 번만 */
 const EXECUTION_POLICY_CODE =
   "Set-ExecutionPolicy -Scope CurrentUser RemoteSigned";
@@ -25,9 +34,7 @@ const FOLDER_TREE_CODE = `workspace_aws/
 ├─ start-aws.ps1    로컬 실행
 ├─ front/           프론트 (서브모듈 → aws-front)
 ├─ back/            백엔드 (서브모듈 → aws-back, 아직 없음)
-├─ scripts/         setup-aws.ps1 (PC 초기 설정)
-├─ work/            디자인 작업물 (배포하지 않음)
-├─ todo/            다음에 이어 갈 할 일 문서
+├─ setup.ps1        PC 초기 설정 (저장소에 올리지 않음)
 ├─ .claude/         AI(Claude Code) 작업 지침과 공용 설정
 └─ .vscode/         편집기 설정, 추천 확장`;
 
@@ -94,93 +101,31 @@ export default function StartSetup() {
         </GuideCode>
         <GuideNote>
           <code>--recurse-submodules</code>를 빼고 받아서 <code>front/</code>가
-          비어 있어도 괜찮습니다. 다음 단계의 스크립트가 채워 줍니다.
+          비어 있으면 <code>git submodule update --init</code>을 실행합니다.
         </GuideNote>
         <GuideCode lang="text" title="받은 뒤 폴더">
           {FOLDER_TREE_CODE}
         </GuideCode>
       </GuideSection>
 
-      <GuideSection title="2. PC 초기 설정">
+      <GuideSection title="2. 로컬 HTTPS 설정">
         <GuideDescription>
-          git으로 옮길 수 없는 PC별 설정을 스크립트 하나가 처리합니다.
-          워크스페이스 루트에서 실행하고, 여러 번 실행해도 안전합니다.
+          로컬 주소가 HTTPS라서 PC마다 인증서와 hosts 등록이 필요합니다. 처음 한
+          번만 합니다.
         </GuideDescription>
 
         <GuideCode lang="text" title="PowerShell — 워크스페이스 루트에서">
-          {".\scripts\setup-aws.ps1"}
+          {CERT_CODE}
         </GuideCode>
-        <GuideTable title="PC 초기 설정 단계">
-          <thead>
-            <tr>
-              <th scope="col">단계</th>
-              <th scope="col">하는 일</th>
-              <th scope="col">이미 돼 있으면</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">1/6</th>
-              <td>
-                <>
-                  서브모듈(<code>front/</code>, <code>back/</code>) 내려받기.
-                  받은 커밋이 <code>main</code> 최신이면 <code>main</code>{" "}
-                  브랜치로 바꿔 둡니다.
-                </>
-              </td>
-              <td>건너뜀. 작업 중인 커밋을 건드리지 않습니다.</td>
-            </tr>
-            <tr>
-              <th scope="row">2/6</th>
-              <td>Node.js 버전 확인. 22.12보다 낮으면 멈춥니다.</td>
-              <td>-</td>
-            </tr>
-            <tr>
-              <th scope="row">3/6</th>
-              <td>
-                <>
-                  mkcert 설치(winget)와 로컬 루트 인증서 등록.{" "}
-                  <b>Windows 보안 경고 창에서 "예"</b>
-                </>
-              </td>
-              <td>그대로 통과</td>
-            </tr>
-            <tr>
-              <th scope="row">4/6</th>
-              <td>
-                <>
-                  로컬 HTTPS 인증서 생성 → <code>front/certs/</code>
-                </>
-              </td>
-              <td>건너뜀</td>
-            </tr>
-            <tr>
-              <th scope="row">5/6</th>
-              <td>
-                <>
-                  hosts 파일에 <code>127.0.0.1 local.aws.amdg.kr</code> 등록.{" "}
-                  <b>관리자 권한(UAC) 창에서 "예"</b>
-                </>
-              </td>
-              <td>건너뜀</td>
-            </tr>
-            <tr>
-              <th scope="row">6/6</th>
-              <td>
-                <>
-                  프론트 의존성 설치 (<code>npm install</code>)
-                </>
-              </td>
-              <td>다시 설치</td>
-            </tr>
-          </tbody>
-        </GuideTable>
+        <GuideCode lang="text" title="PowerShell — 관리자 권한으로 열어서">
+          {HOSTS_CODE}
+        </GuideCode>
         <GuideNote type="warn">
-          실행 중에 확인 창이 두 번 뜰 수 있습니다. 로컬 인증서를 신뢰하도록
-          등록하는 <b>Windows 보안 경고</b>와, hosts 파일을 고치는{" "}
-          <b>관리자 권한(UAC)</b> 창입니다. 둘 다 <b>"예"</b>를 누릅니다.
-          mkcert가 Java 인증서 저장소 등록에 실패했다는 메시지는 브라우저 접속과
-          상관없으므로 무시합니다.
+          <code>mkcert -install</code>을 실행하면 <b>Windows 보안 경고</b> 창이
+          뜹니다. 로컬 인증서를 신뢰하도록 등록하는 것이므로 <b>"예"</b>를
+          누릅니다. 설치 직후 <code>mkcert</code>를 찾을 수 없다고 나오면
+          터미널을 새로 엽니다. mkcert가 Java 인증서 저장소 등록에 실패했다는
+          메시지는 브라우저 접속과 상관없으므로 무시합니다.
         </GuideNote>
         <p className="text-sm leading-relaxed text-text-muted">
           "스크립트를 실행할 수 없습니다"라는 오류가 나면 아래 명령을 한 번
@@ -192,7 +137,7 @@ export default function StartSetup() {
         <GuideNote>
           인증서는 PC마다 만들고 저장소에 올리지 않습니다. (
           <code>front/certs/</code>는 커밋되지 않음) 인증서는{" "}
-          <code>local.aws.amdg.kr</code>, <code>localhost</code>,{" "}
+          <code>local.hair-log.kr</code>, <code>localhost</code>,{" "}
           <code>127.0.0.1</code>, <code>::1</code>에 쓸 수 있게 만들어집니다.
         </GuideNote>
       </GuideSection>
@@ -213,7 +158,7 @@ export default function StartSetup() {
       <GuideSection title="4. 실행">
         <GuideDescription>
           매일 이 명령으로 띄웁니다. 브라우저가 자동으로 열리고 주소는{" "}
-          <b>https://local.aws.amdg.kr</b>입니다. 종료는 터미널에서{" "}
+          <b>https://local.hair-log.kr</b>입니다. 종료는 터미널에서{" "}
           <code>Ctrl + C</code>입니다.
         </GuideDescription>
 
@@ -241,8 +186,8 @@ export default function StartSetup() {
               <th scope="row">2</th>
               <td>
                 <>
-                  로컬 인증서(<code>front/certs/local.aws.amdg.kr.pem</code>)가
-                  있는지 확인합니다. 없으면 초기 설정을 먼저 하라고 알리고
+                  로컬 인증서(<code>front/certs/local.hair-log.kr.pem</code>)가
+                  있는지 확인합니다. 없으면 로컬 HTTPS 설정을 먼저 하라고 알리고
                   멈춥니다.
                 </>
               </td>
@@ -326,7 +271,7 @@ export default function StartSetup() {
               <td>
                 <>
                   서브모듈을 받지 않았습니다.{" "}
-                  <code>.\scripts\setup-aws.ps1</code>을 실행합니다.
+                  <code>git submodule update --init</code>을 실행합니다.
                 </>
               </td>
             </tr>
@@ -339,12 +284,7 @@ export default function StartSetup() {
             </tr>
             <tr>
               <th scope="row">로컬 인증서가 없습니다</th>
-              <td>
-                <>
-                  <code>.\scripts\setup-aws.ps1</code>을 아직 실행하지
-                  않았습니다.
-                </>
-              </td>
+              <td>"2. 로컬 HTTPS 설정"을 아직 하지 않았습니다.</td>
             </tr>
             <tr>
               <th scope="row">Port 443 is already in use</th>
@@ -356,10 +296,8 @@ export default function StartSetup() {
             <tr>
               <th scope="row">사이트에 연결할 수 없음</th>
               <td>
-                <>
-                  hosts 등록이 빠졌습니다. <code>setup-aws.ps1</code>을 다시
-                  실행합니다.
-                </>
+                hosts 등록이 빠졌습니다. "2. 로컬 HTTPS 설정"에서 hosts를
+                등록합니다.
               </td>
             </tr>
             <tr>

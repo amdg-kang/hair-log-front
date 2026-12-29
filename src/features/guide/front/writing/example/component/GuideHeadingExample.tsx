@@ -13,10 +13,10 @@ export function GuideHeadingExample() {
     // @guide-start
     <GuideSection title="예제 소제목 구역">
       <GuideHeading>로컬</GuideHeading>
-      <p className="text-sm">https://local.aws.amdg.kr</p>
+      <p className="text-sm">https://local.hair-log.kr</p>
 
       <GuideHeading>개발</GuideHeading>
-      <p className="text-sm">https://dev.aws.amdg.kr</p>
+      <p className="text-sm">https://dev.hair-log.kr</p>
     </GuideSection>
     // @guide-end
   );

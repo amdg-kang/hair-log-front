@@ -1,7 +1,7 @@
 # 프론트 개발 가이드
 
 React + Vite + TypeScript 프로젝트입니다.
-처음 받았다면 먼저 루트의 [README.md](../README.md)를 읽고 PC 초기 설정을 마쳐주세요.
+처음 받았다면 먼저 루트의 [README.md](../README.md)를 읽고 "처음 한 번만"의 순서를 마쳐주세요.
 
 이 문서는 개발자가 처음 읽는 안내입니다. 규칙의 원본은 [CLAUDE.md](CLAUDE.md)이고, 자세한 내용과 이유는 그 파일에 있습니다.
 
@@ -19,7 +19,7 @@ React + Vite + TypeScript 프로젝트입니다.
 
 | 명령                   | 용도                                                 |
 | ---------------------- | ---------------------------------------------------- |
-| `npm run dev`          | 로컬 개발 서버 (https://local.aws.amdg.kr, 포트 443) |
+| `npm run dev`          | 로컬 개발 서버 (https://local.hair-log.kr, 포트 443) |
 | `npm run build:dev`    | 개발 서버용 빌드 → `dist/dev`                        |
 | `npm run build:prod`   | 운영 서버용 빌드 → `dist/prod`                       |
 | `npm run lint`         | 린트 검사                                            |
@@ -440,7 +440,6 @@ import 경로, 함수 형태, 중첩 삼항, `export default`, axios·`fetch` �
 - **객체·배열:** 파라미터나 반환값이 객체·배열이면 항목마다 주석을 답니다. 파라미터는 `@param options.id`, `@param menuList[].path` 형식으로, 반환값은 `@returns` 아래에 ``- `menuId`: 메뉴 id`` 형식으로 씁니다.
 - **배치:** 주석은 대상 바로 윗줄에 달고, 주석이 달린 항목(필드, 상수, 객체 속성, JSX 요소) 사이에는 빈 줄을 하나 둡니다. 같은 줄 끝 주석은 쓰지 않습니다.
 - **코드 중간:** 조건문(`if`, 삼항, `&&` 렌더링, `switch`)에는 왜 갈라지는지 `//` 주석을 꼭 답니다.
-- **디자인 시안:** 소스 주석에 시안을 언급하지 않습니다. 그 값이 무엇인지만 씁니다.
 
 ```ts
 /**
@@ -526,10 +525,6 @@ setPaging(res.paging); // 받은 paging을 그대로 Grid에 넘기고, 페이�
 
 ## 로컬 개발 서버
 
-- 주소는 https://local.aws.amdg.kr 이고 포트는 443입니다.
+- 주소는 https://local.hair-log.kr 이고 포트는 443입니다.
 - `/api`로 시작하는 요청은 로컬 백엔드로 전달됩니다. 대상 주소는 `.env.localhost`의 `API_PROXY_TARGET`입니다.
-- 인증서는 `certs/`에 있고 PC마다 따로 만듭니다. 루트의 `scripts/setup-aws.ps1`이 만들어 줍니다.
-
-## 디자인
-
-관리자 화면 디자인은 워크스페이스의 `work/001. 관리자시안/` 시안으로 확정했습니다. 화면 구성과 반응형 규칙은 그 폴더의 `README.md`를 봅니다. `work/`는 워크스페이스 저장소(`aws`)에 들어 있습니다.
+- 인증서는 `certs/`에 있고 PC마다 따로 만듭니다. 만드는 방법은 루트 [README.md](../README.md)의 "로컬 HTTPS 설정"에 있습니다.

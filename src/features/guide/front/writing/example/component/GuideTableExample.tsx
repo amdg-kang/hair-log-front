@@ -21,11 +21,11 @@ export function GuideTableExample() {
       <tbody>
         <tr>
           <th scope="row">로컬</th>
-          <td>https://local.aws.amdg.kr</td>
+          <td>https://local.hair-log.kr</td>
         </tr>
         <tr>
           <th scope="row">개발</th>
-          <td>https://dev.aws.amdg.kr</td>
+          <td>https://dev.hair-log.kr</td>
         </tr>
       </tbody>
     </GuideTable>

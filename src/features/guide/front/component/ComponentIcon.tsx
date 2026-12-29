@@ -2,7 +2,7 @@
  * 프론트 가이드의 Icon 화면(`/guide/front/component/icon`)을 정의한다.
  *
  * `Icon`의 props, 고쳐서 실행할 수 있는 예제, 아이콘 목록, 맞는 쓰임과 틀린 쓰임을 보여준다.
- * 아이콘 목록의 데이터(`iconList.json`, 분류·태그·별칭·그림)는 `scripts/update-icon-list.ps1`이 Lucide 저장소에서 만든다.
+ * 아이콘 목록의 데이터(`iconList.json`, 분류·태그·별칭·그림)는 Lucide 저장소에서 만든 것이다. 손으로 고치지 않는다.
  * 데이터가 커서 화면 파일에 넣지 않고, 아이콘 목록을 그릴 때 따로 받는다.
  */
 import { createElement, useEffect, useRef, useState } from "react";

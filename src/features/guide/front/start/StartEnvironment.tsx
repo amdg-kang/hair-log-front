@@ -203,8 +203,7 @@ export default function StartEnvironment() {
       <GuideSection title="Node.js">
         <GuideDescription>
           22.12 이상이 필요합니다. <code>package.json</code>의{" "}
-          <code>engines</code>에 적혀 있고, PC 초기 설정 스크립트(
-          <code>setup-aws.ps1</code>)가 버전을 확인해 낮으면 멈춥니다.
+          <code>engines</code>에 적혀 있습니다.
         </GuideDescription>
 
         <GuideCode lang="text" title="버전 확인">
@@ -233,7 +232,7 @@ export default function StartEnvironment() {
           <tbody>
             <tr>
               <th scope="row">로컬</th>
-              <td>https://local.aws.amdg.kr</td>
+              <td>https://local.hair-log.kr</td>
               <td>
                 <code>local</code>
               </td>
@@ -247,7 +246,7 @@ export default function StartEnvironment() {
             </tr>
             <tr>
               <th scope="row">개발</th>
-              <td>https://dev.aws.amdg.kr</td>
+              <td>https://dev.hair-log.kr</td>
               <td>
                 <code>dev</code>
               </td>
@@ -263,7 +262,7 @@ export default function StartEnvironment() {
             </tr>
             <tr>
               <th scope="row">운영</th>
-              <td>https://aws.amdg.kr</td>
+              <td>https://hair-log.kr</td>
               <td>
                 <code>prod</code>
               </td>
@@ -314,7 +313,7 @@ export default function StartEnvironment() {
             <tr>
               <th scope="row">VITE_APP_URL</th>
               <td>
-                <code>https://local.aws.amdg.kr</code>
+                <code>https://local.hair-log.kr</code>
               </td>
               <td>
                 프론트 접속 주소. 개발 서버가 뜨면 이 주소로 브라우저를 엶
@@ -334,7 +333,7 @@ export default function StartEnvironment() {
             <tr>
               <th scope="row">DEV_SERVER_HOST</th>
               <td>
-                <code>local.aws.amdg.kr</code>
+                <code>local.hair-log.kr</code>
               </td>
               <td>
                 <>
@@ -420,7 +419,7 @@ export default function StartEnvironment() {
             <tr>
               <th scope="row">npm run dev</th>
               <td>
-                로컬 개발 서버 (https://local.aws.amdg.kr, 포트 443). 뜨면서
+                로컬 개발 서버 (https://local.hair-log.kr, 포트 443). 뜨면서
                 브라우저를 엽니다.
               </td>
             </tr>

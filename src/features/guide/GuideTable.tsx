@@ -54,7 +54,7 @@ const NOTE_TYPE_ICON: Record<NonNullable<GuideNoteProps["type"]>, string> = {
  *     <tr><th scope="col">환경</th><th scope="col">주소</th></tr>
  *   </thead>
  *   <tbody>
- *     <tr><th scope="row">로컬</th><td>https://local.aws.amdg.kr</td></tr>
+ *     <tr><th scope="row">로컬</th><td>https://local.hair-log.kr</td></tr>
  *   </tbody>
  * </GuideTable>
  */

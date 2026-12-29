@@ -19,7 +19,7 @@
 
 | 명령                   | 용도                                                 |
 | ---------------------- | ---------------------------------------------------- |
-| `npm run dev`          | 로컬 개발 서버 (https://local.aws.amdg.kr, 포트 443) |
+| `npm run dev`          | 로컬 개발 서버 (https://local.hair-log.kr, 포트 443) |
 | `npm run build:dev`    | 개발 서버용 빌드 → `dist/dev`                        |
 | `npm run build:prod`   | 운영 서버용 빌드 → `dist/prod`                       |
 | `npm run lint`         | 린트                                                 |
@@ -143,7 +143,7 @@
   - 업무 타입(`xxxType.ts`)의 칸은 모두 `?`로 선언한다. 칸마다 필수인지 판단하지 않게 하기 위해서다. 필수 여부는 입력의 `required`에 적는다.
   - 폼의 처음 값은 기본값이 있는 칸만 적는다. (`useState<UserType>({ useYn: "Y" })`)
   - 유틸 함수 중 화면에 보여주는 함수(`format`)와 검사하는 함수(`validate`)는 값 없음을 받는다. 계산하는 함수(`addDays` 등)는 받지 않는다. 값이 없으면 돌려줄 결과가 없으므로 화면이 값이 있는지 먼저 확인한다.
-- 선택지는 `OptionType`(`value`, `label`, `disabled`) 배열로 넘긴다. 공통코드로 선택지를 채우는 기능은 나중에 `groupCode`로 더한다. (todo 103)
+- 선택지는 `OptionType`(`value`, `label`, `disabled`) 배열로 넘긴다. 공통코드로 선택지를 채우는 기능은 나중에 `groupCode`로 더한다.
 - `Checkbox`와 `Switch`는 선택지에 `value`가 없으면 `boolean`, 있으면 그 값(`string | null`)을 넘긴다. `Checkbox`에 `multiple`을 주면 값 목록(`string[]`)을 넘긴다. 값이 비어 있을 수 있어 `value`의 타입으로는 구분하지 않는다. 화면은 형 변환 없이 폼 값의 타입 그대로 받는다. (함수 오버로드) Y/N 값은 선택지 2개짜리 `Switch`로 다룬다.
 - 공통 props: `name`(필수), `label`, `required`(라벨 옆 `*`, 빈 값 검사), `help`(라벨 옆 아이콘을 누르면 도움말 툴팁), `error`, `size`, `width`, `className`(배치만)
 - 크기는 다른 공통 컴포넌트와 같다. (`xs`~`xl`, 기본 `md`, Button과 같은 높이) `Checkbox`, `Radio`, `Switch`는 크기가 하나라 `size`가 없다.
@@ -285,7 +285,7 @@ store는 한 폴더에 모아 두지 않고, 그 상태를 가진 기능의 폴�
   - 예제는 `Page`로 감싼 화면 하나를 그대로 담는다. 개발자가 예제를 복사해 새 화면을 시작하기 때문이다. 예제 파일명은 `Template` + 화면 종류 + 내용 + `Example`이다. (`TemplateListBasicExample.tsx`) 공통 컴포넌트의 예제(`FormBasicExample.tsx`)와 이름이 겹치지 않게 하기 위해서다.
   - 공통 컴포넌트, 화면 틀, 업무 화면의 규칙을 바꾸면 화면 템플릿의 예제도 그 규칙에 맞게 고친다.
 - 가이드 컴포넌트(`src/features/guide/`의 `GuideXxx`)의 props를 바꾸거나 가이드 컴포넌트를 추가하면 같은 작업에서 가이드 컴포넌트 화면(`WritingComponent.tsx`)의 그 컴포넌트 구역(화면의 위치, props 표, 예제 `writing/example/component/`)도 고친다. 가이드를 쓰는 개발자는 이 화면을 보고 props를 고른다. 가이드 화면 그림(`GuideScreenPicture.tsx`)의 영역 번호를 바꾸면 가이드 작성법의 가이드 화면 구성 표와 위치 그림(`GuideScreenLocator`의 `no`)도 함께 고친다.
-- Icon 화면의 아이콘 목록 데이터(`front/component/iconList.json`, 분류·태그·별칭·그림)는 `scripts/update-icon-list.ps1`이 Lucide 저장소에서 만든다. 손으로 고치지 않는다. `lucide-react` 버전을 올리면 이 스크립트를 다시 실행한다. `lucide-react` 패키지에는 분류와 태그가 없고, 아이콘마다 파일이 나뉘어 있어 목록이 `lucide-react`로 그리면 파일 요청이 2천 번 넘게 일어나기 때문이다.
+- Icon 화면의 아이콘 목록 데이터(`front/component/iconList.json`, 분류·태그·별칭·그림)는 Lucide 저장소에서 만든 것이다. 손으로 고치지 않는다. `lucide-react` 패키지에는 분류와 태그가 없고, 아이콘마다 파일이 나뉘어 있어 목록이 `lucide-react`로 그리면 파일 요청이 2천 번 넘게 일어나기 때문이다.
 
 ## 네이밍 규칙
 
@@ -664,7 +664,7 @@ export function findMenuByPath(menuList: MenuType[], path: string) {
   - 머리말의 제목과 설명은 메뉴 데이터에서 그린다. 설명은 제목 아래에 펼쳐 두지 않고, 제목 옆 도움말 아이콘을 누르면 툴팁으로 보여준다. 화면 위쪽을 내용에 쓰기 위해서다. 설명이 없는 화면은 아이콘도 없다.
   - 화면 전체에 대한 동작이나 다른 화면으로 가는 버튼(등록, 엑셀 다운로드)은 `buttons`, 입력한 값을 처리하는 버튼(취소, 저장)은 `footerButtons`로 넘긴다. 둘 다 `Grid`의 `buttons`와 같은 모양의 배열이다. `footerButtons`는 화면 아래에 고정된다. (모바일은 하단 탭바 위)
   - 화면 종류별 구성(목록, 입력)은 프론트 가이드의 화면 템플릿을 따른다. 새 화면은 그 예제를 복사해 대상만 바꾼다.
-  - `PageHeader`는 `Page`와 가이드 화면 틀(`GuidePage`) 안에서만 쓴다. 아직 `PageHeader`를 직접 쓰는 업무 화면(`system/user/`)은 todo 007에서 바꾼다.
+  - `PageHeader`는 `Page`와 가이드 화면 틀(`GuidePage`) 안에서만 쓴다. 아직 `PageHeader`를 직접 쓰는 업무 화면(`system/user/`)은 나중에 `Page`로 바꾼다.
 - 코드에 메뉴 id를 적지 않는다. id는 DB가 만드는 값이라 로컬·개발·운영마다 다르다. 다른 메뉴로 갈 때도 URL로 이동한다.
 
 ### 화면 이동
@@ -673,16 +673,6 @@ export function findMenuByPath(menuList: MenuType[], path: string) {
 - 다음 화면에 넘길 값은 `state`에 넣고, 받는 화면은 `useLocation().state`로 꺼낸다. 받는 값의 타입은 업무 타입 파일에 `화면 이름 + StateType`으로 둔다. (`UserDetailStateType`)
 - `state`에는 번호·문자열 같은 단순 값만 넣는다. 탭과 함께 sessionStorage에 저장되므로 함수, `Date` 객체 등은 새로고침 뒤 되살아나지 않는다.
 - 넘겨받을 값 없이 들어오면(주소 직접 입력, 북마크) `InvalidAccess`(`features/error/InvalidAccess.tsx`)를 그린다. 목록으로 보내지 않는다. 돌아갈 곳과 그 URL을 알 수 없기 때문이다.
-
-## 디자인
-
-- 관리자 화면 디자인은 `work/001. 관리자시안/`의 시안으로 확정했다. 화면을 만들 때 이 시안을 기준으로 한다.
-  - 화면 구성과 결정 배경은 그 폴더의 `README.md`에 있다. 화면 틀의 규칙은 이 파일의 "화면 틀"이 기준이고, README와 다르면 이 파일을 따른다.
-  - `styles.css`의 디자인 토큰은 `src/styles/theme.css`의 `@theme`으로 옮겨 쓴다. 시안의 CSS 규칙은 그대로 가져오지 않고 Tailwind 클래스로 옮긴다.
-  - `work/bak/`의 다른 시안은 참고하지 않는다.
-- `work/`는 워크스페이스 저장소(`aws`)에 들어 있다. 시안이 없으면 워크스페이스 저장소를 받는다.
-- 소스 주석에는 시안을 언급하지 않는다. (`시안의 btn-primary`, `work/001. 관리자시안` 등) 시안은 참고용이고 나중에 없어지므로, 주석에는 그 값이 무엇인지만 쓴다.
-  - Claude가 `src/` 파일을 고치면 훅(`.claude/hooks/check-front-rule.mjs`)이 `시안`, `work/001` 같은 말이 있는지 검사하고, 있으면 그 줄을 알려 고치게 한다.
 
 ## 아직 결정되지 않은 것
 

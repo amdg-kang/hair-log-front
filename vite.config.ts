@@ -18,10 +18,10 @@ import { defineConfig, loadEnv, type ServerOptions } from "vite";
 const MODES = ["localhost", "dev", "prod"];
 
 /** 로컬 HTTPS 인증서 파일. mkcert로 PC마다 만들고 저장소에 올리지 않는다. */
-const CERT_FILE = "certs/local.aws.amdg.kr.pem";
+const CERT_FILE = "certs/local.hair-log.kr.pem";
 
 /** 로컬 HTTPS 인증서의 개인 키 파일 */
-const KEY_FILE = "certs/local.aws.amdg.kr-key.pem";
+const KEY_FILE = "certs/local.hair-log.kr-key.pem";
 
 /**
  * 로컬 개발 서버(HTTPS) 설정을 만든다.

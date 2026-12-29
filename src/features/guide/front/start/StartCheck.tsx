@@ -445,14 +445,6 @@ export default function StartCheck() {
             <tr>
               <td>
                 <>
-                  소스에 디자인 작업물(<code>work/</code> 폴더)을 언급하지 않음
-                </>
-              </td>
-              <td>디자인</td>
-            </tr>
-            <tr>
-              <td>
-                <>
                   불리언 props·옵션에 <code>is</code>/<code>has</code>/
                   <code>can</code>/<code>should</code>를 붙이지 않음
                 </>

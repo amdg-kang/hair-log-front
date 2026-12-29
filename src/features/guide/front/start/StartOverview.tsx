@@ -182,11 +182,7 @@ const STEP_LIST: StepType[] = [
   },
   {
     title: "로컬 세팅",
-    description: (
-      <>
-        저장소 받기, <code>setup-aws.ps1</code>, 실행
-      </>
-    ),
+    description: "저장소 받기, 로컬 HTTPS 설정, 실행",
     tag: "20분",
     tagColor: "gray",
     url: "/guide/front/start/setup",
@@ -752,7 +748,7 @@ export default function StartOverview() {
               <td>
                 <Badge color="success">로컬</Badge>
               </td>
-              <td>https://local.aws.amdg.kr</td>
+              <td>https://local.hair-log.kr</td>
               <td>
                 <code>local</code>
               </td>
@@ -767,7 +763,7 @@ export default function StartOverview() {
               <td>
                 <Badge color="warning">개발</Badge>
               </td>
-              <td>https://dev.aws.amdg.kr</td>
+              <td>https://dev.hair-log.kr</td>
               <td>
                 <code>dev</code>
               </td>
@@ -782,7 +778,7 @@ export default function StartOverview() {
               <td>
                 <Badge color="danger">운영</Badge>
               </td>
-              <td>https://aws.amdg.kr</td>
+              <td>https://hair-log.kr</td>
               <td>
                 <code>prod</code>
               </td>
