@@ -74,17 +74,21 @@ const HEIGHT_CLASS: Record<FormSizeType, string> = {
   xs: "h-7",
   sm: "h-8",
   md: "h-9.5",
-  lg: "h-11",
+  lg: "h-11.5",
   xl: "h-13",
 };
 
-/** 크기별 둥근 모서리, 글자 크기, 안쪽 좌우 여백. Button과 같은 값 */
+/**
+ * 크기별 둥근 모서리, 글자 크기, 안쪽 좌우 여백.
+ *
+ * 모바일의 `lg`·`xl`은 글자를 16px로 둠. 이보다 작으면 iOS가 입력할 때 화면을 확대함
+ */
 const SHAPE_CLASS: Record<FormSizeType, string> = {
   xs: "rounded-md text-control-xs [--control-px:calc(var(--spacing)*2)]",
   sm: "rounded-lg text-control-sm [--control-px:calc(var(--spacing)*2.5)]",
   md: "rounded-control text-control [--control-px:calc(var(--spacing)*3)]",
-  lg: "rounded-control text-control [--control-px:calc(var(--spacing)*3.5)]",
-  xl: "rounded-control text-control-xl [--control-px:calc(var(--spacing)*4)]",
+  lg: "rounded-control text-base lg:text-control-xl [--control-px:calc(var(--spacing)*3)]",
+  xl: "rounded-control text-base lg:text-control-xl [--control-px:calc(var(--spacing)*4)]",
 };
 
 /** 펼친 목록이 붙은 쪽별로 펴는 모서리 */

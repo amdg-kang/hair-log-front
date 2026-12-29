@@ -1,63 +1,42 @@
 /**
  * 화면 맨 위의 상단 막대를 정의한다.
  *
- * PC는 경로 표시, 환경 표시, 알림을 보여주고, 모바일은 로고·화면 제목, 빠른 이동, 알림을 보여준다.
+ * PC는 매장 이름, 알림, 프로필을, 모바일은 로고, 알림, 프로필을 보여준다. 디자이너 메뉴가 아니면 알림과 프로필 대신 디자이너 화면으로 가는 버튼을 둔다. 디자이너 메뉴가 없는 본사 관리자에게는 모두 두지 않는다.
  * 로컬·개발 환경의 PC에는 태블릿·모바일 화면을 미리 보는 개발용 기기 전환 버튼도 둔다.
  */
-import { Fragment, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useLocation, useNavigate } from "react-router";
+import { Badge } from "@/components/common/Badge";
 import { Button } from "@/components/common/Button";
 import { Icon } from "@/components/common/Icon";
 import { Logo } from "@/components/layout/Logo";
 import { APP_ENV, IS_PROD } from "@/constants/env";
-import type { MenuType } from "@/features/system/menu/menuType";
 import { ROUTES } from "@/router/routes";
-import { openMenuSearch } from "@/components/layout/layoutStore";
 import {
-  findMenuChain,
-  findMenuScreen,
-  findPrimaryScreen,
+  loadTimerList,
+  stopTimerList,
+  useTimerStore,
+} from "@/features/salon/timer/timerStore";
+import { isEndingTimer } from "@/features/salon/timer/timerUtil";
+import { DESIGNER } from "@/temp/data/designer";
+import {
+  canUseHome,
+  findActiveGroup,
+  findMenu,
+  isDesignerMenu,
+  loadMenuList,
   useMenuStore,
 } from "@/components/layout/menuStore";
 import {
-  HOME_MENU_TAB_ID,
+  restoreRole,
+  ROLE_NM,
+  useRoleStore,
+} from "@/components/layout/roleStore";
+import {
   HOME_MENU_TAB_TITLE,
   useMenuTabStore,
 } from "@/components/layout/menuTabStore";
-
-/**
- * 경로 표시에 쓸 이름 목록을 만든다. (예: `권한 › 역할·권한 › 역할별 권한`)
- *
- * 대표 화면이 아닌 화면(상세 등)이면 마지막에 화면 제목을 덧붙인다.
- *
- * @param menuList 메뉴 트리
- * @param activeTabId 지금 탭의 id. 메뉴에 없는 주소면 `null`
- * @param pathname 지금 주소
- * @returns 1단계 메뉴부터 지금 화면까지의 이름. 홈이나 메뉴에 없는 주소면 빈 배열
- */
-function buildCrumbList(
-  menuList: MenuType[],
-  activeTabId: string | null,
-  pathname: string,
-) {
-  // 홈(메인 화면)은 메뉴가 아니므로 경로도 화면 이름도 보여주지 않음
-  if (activeTabId === HOME_MENU_TAB_ID) return [];
-
-  // 메뉴에 없는 주소(404). 보여줄 경로가 없음
-  if (activeTabId === null) return [];
-
-  const menuChain = findMenuChain(menuList, activeTabId);
-  const crumbList = menuChain.map((menu) => menu.label);
-  const menu = menuChain.at(-1);
-  const screen = menu ? findMenuScreen(menu, pathname) : undefined;
-  const isPrimaryScreen = menu ? screen === findPrimaryScreen(menu) : true;
-
-  // 대표 화면은 메뉴 이름이 곧 화면 이름. 그 밖의 화면(상세 등)만 화면 제목을 덧붙임
-  if (screen && !isPrimaryScreen) crumbList.push(screen.title);
-
-  return crumbList;
-}
 
 /** 개발용 기기 전환에서 고를 수 있는 기기 */
 type DeviceType = "pc" | "tablet" | "mobile";
@@ -159,7 +138,7 @@ function DeviceSwitch() {
   /**
    * 프레임에서 보던 화면으로 옮긴다. 프레임에서 PC로 돌아올 때 같은 화면을 이어 보기 위해서다.
    */
-  function moveToFrameLocation() {
+  async function moveToFrameLocation() {
     const frameWindow = frameRef.current?.contentWindow;
 
     // 프레임이 아직 열리지 않았으면 옮길 곳이 없음
@@ -170,6 +149,9 @@ function DeviceSwitch() {
     // react-router는 navigate의 state를 history.state의 usr에 둠
     const state = frameWindow.history.state?.usr ?? null;
 
+    // 프레임에서 역할을 바꿨으면 그 역할의 메뉴를 받아야 화면을 열 수 있음
+    restoreRole();
+    await loadMenuList();
     navigate(pathname + search, { state });
   }
 
@@ -183,7 +165,7 @@ function DeviceSwitch() {
     const willFrameOpen = nextDevice !== "pc";
 
     // 프레임에서 PC로 돌아오면 프레임에서 보던 화면을 이어 봄
-    if (isFrameOpen && !willFrameOpen) moveToFrameLocation();
+    if (isFrameOpen && !willFrameOpen) void moveToFrameLocation();
 
     // PC에서 프레임으로 가면 지금 화면을 프레임에 띄움. 태블릿↔모바일은 프레임 크기만 바꿈
     if (!isFrameOpen && willFrameOpen) {
@@ -271,46 +253,46 @@ function DeviceSwitch() {
  * 상단 막대를 그린다.
  */
 export function Header() {
-  const location = useLocation();
+  const navigate = useNavigate();
   const menuList = useMenuStore((state) => state.menuList);
   const activeTabId = useMenuTabStore((state) => state.activeTabId);
-  const crumbList = buildCrumbList(menuList, activeTabId, location.pathname);
-  const title = crumbList.at(-1) ?? "";
+  const activeMenu = findMenu(menuList, activeTabId ?? "");
+  const activeGroup = findActiveGroup(menuList, activeTabId);
+  const isDesignerGroup = isDesignerMenu(activeGroup);
+  const hasHome = canUseHome(menuList);
+  const roleNm = useRoleStore((state) => ROLE_NM[state.roleCd]);
+  const title = activeMenu?.headerTitle ?? DESIGNER.shopNm;
+  const hasEndingTimer = useTimerStore((state) =>
+    state.timerList.some(isEndingTimer),
+  );
+
+  // 어느 화면에서나 알림을 보여주므로, 타이머를 쓰는 화면 대신 늘 떠 있는 상단 막대에서 받음
+  useEffect(() => {
+    // 시술을 하지 않는 본사 관리자에게는 알림이 필요 없음
+    if (!hasHome) return;
+
+    void loadTimerList();
+
+    // 상단 막대가 없는 고객 화면에 직원용 알림이 뜨지 않게 함
+    return stopTimerList;
+  }, [hasHome]);
 
   return (
-    <header className="sticky top-0 z-20 -mx-4 flex h-15 items-center gap-2.5 bg-bg px-4 lg:-mx-7 lg:h-17 lg:px-7">
-      {/* 모바일: 로고를 누르면 홈. 옆에 지금 화면 제목 */}
-      <div className="flex min-w-0 items-center gap-2.5 lg:hidden">
-        <Link to={ROUTES.HOME} aria-label={HOME_MENU_TAB_TITLE}>
-          <Logo markOnly />
-        </Link>
-        <b className="truncate text-base">{title}</b>
+    <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-border bg-surface px-4 lg:h-19 lg:px-10">
+      <Link
+        to={ROUTES.HOME}
+        aria-label={HOME_MENU_TAB_TITLE}
+        className="lg:hidden"
+      >
+        <Logo />
+      </Link>
+
+      <div className="hidden min-w-0 items-center gap-3.5 lg:flex">
+        <b className="truncate text-body font-bold">{title}</b>
+        <Badge color="primary">PILOT</Badge>
       </div>
 
-      {/* PC: 1단계 메뉴부터 지금 화면까지의 경로. 마지막(지금 화면)만 진하게 */}
-      <nav
-        aria-label="현재 위치"
-        className="hidden min-w-0 items-center gap-1.5 text-sm text-text-subtle lg:flex"
-      >
-        {crumbList.map((crumb, i) => {
-          const isLast = i === crumbList.length - 1;
-
-          return (
-            <Fragment key={`${i}-${crumb}`}>
-              {/* 이름 사이에만 구분 화살표 */}
-              {i > 0 && <Icon name="chevron-right" size="sm" />}
-
-              <span
-                className={`truncate ${isLast ? "font-semibold text-text" : ""}`}
-              >
-                {crumb}
-              </span>
-            </Fragment>
-          );
-        })}
-      </nav>
-
-      <div className="ml-auto flex items-center gap-2">
+      <div className="ml-auto flex items-center gap-3">
         {/* 개발용 기기 전환. 운영과, 미리보기 프레임 안의 앱에서는 그리지 않음 */}
         {!IS_PROD && !IS_FRAMED && <DeviceSwitch />}
 
@@ -322,20 +304,54 @@ export function Header() {
           </span>
         )}
 
-        {/* 모바일은 왼쪽 메뉴가 없으므로 빠른 이동 버튼을 상단에 둠 */}
-        <Button
-          variant="ghost"
-          icon="search"
-          aria-label="빠른 이동"
-          className="lg:hidden"
-          onClick={openMenuSearch}
-        />
+        {isDesignerGroup && (
+          <>
+            <span className="relative">
+              <Button
+                variant="ghost"
+                size="lg"
+                icon="bell"
+                aria-label="시술 알림"
+                onClick={() => navigate("/salon/timer/list")}
+              />
 
-        {/* 알림은 아직 기능이 없음. 새 알림 표시(점)는 모양만 */}
-        <span className="relative">
-          <Button variant="line" icon="bell" aria-label="알림" />
-          <span className="pointer-events-none absolute top-2 right-2 size-2 rounded-full border-2 border-surface bg-danger" />
-        </span>
+              {/* 곧 끝나는 시술이 있을 때만 새 알림 점 */}
+              {hasEndingTimer && (
+                <span className="pointer-events-none absolute top-2 right-2.5 size-2 rounded-full border border-surface bg-accent" />
+              )}
+            </span>
+
+            {/* 모바일은 사진만 둠 */}
+            <button
+              type="button"
+              aria-label={`${DESIGNER.designerNm} ${roleNm} 개인 정산`}
+              className="flex items-center gap-2.5 lg:border-l lg:border-border lg:pl-4.25"
+              onClick={() => navigate("/salon/settlement/detail")}
+            >
+              <img
+                src={DESIGNER.profileImage}
+                alt=""
+                className="size-8.5 rounded-full lg:size-9.5"
+              />
+              <span className="hidden text-sm lg:inline">
+                {DESIGNER.designerNm} {roleNm}
+              </span>
+              <Icon name="chevron-down" size="lg" className="hidden lg:block" />
+            </button>
+          </>
+        )}
+
+        {/* 디자이너 메뉴도 쓰는 원장만 돌아갈 곳이 있음 */}
+        {!isDesignerGroup && hasHome && (
+          <Button
+            variant="soft"
+            size="lg"
+            icon="arrow-left"
+            onClick={() => navigate(ROUTES.HOME)}
+          >
+            디자이너 화면
+          </Button>
+        )}
       </div>
     </header>
   );

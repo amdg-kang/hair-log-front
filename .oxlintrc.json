@@ -1,10 +1,12 @@
 // 린트(oxlint) 설정. npm run lint 로 실행한다
 // front/CLAUDE.md 의 규칙 중 도구로 검사할 수 있는 것은 여기서 에러로 막는다
-// 규칙을 더하거나 빼면 프론트 가이드의 소스 검사 화면(src/features/guide/front/start/StartCheck.tsx)의 린트 표도 고친다
 
 {
   // 편집기에서 설정 항목의 자동완성과 검사를 해 주는 스키마
   "$schema": "./node_modules/oxlint/configuration_schema.json",
+
+  // 검사하지 않는 폴더. 앱에서 뺀 소스를 옮겨 둔 곳
+  "ignorePatterns": ["backup/**"],
 
   // 사용할 규칙 묶음: React, TypeScript, import 문, oxc 자체 규칙
   "plugins": ["react", "typescript", "import", "oxc"],
@@ -118,14 +120,6 @@
       "files": ["src/features/**/*.tsx", "*.config.ts", "*.config.js"],
       "rules": {
         "import/no-default-export": "off"
-      }
-    },
-    {
-      // 가이드 화면은 예제 파일과 컴포넌트 소스의 원문을 ?raw 로 가져온다
-      // oxlint 는 ?raw 가 원문 문자열을 기본으로 내보내는 것을 몰라 경고하므로 가이드 폴더에서만 끈다
-      "files": ["src/features/guide/**"],
-      "rules": {
-        "import/default": "off"
       }
     }
   ]

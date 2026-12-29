@@ -3,7 +3,7 @@
 공통 규칙은 루트의 `.claude/CLAUDE.md`에 있다. 이 파일은 `front/` 전용 규칙이다.
 규칙의 원본은 이 파일이다. 규칙을 바꾸면 이 파일만 고친다.
 `front/README.md`는 개발자가 처음 읽는 안내이고, 이 파일의 규칙을 요약해 담는다. 규칙을 바꾸면 README에 같은 내용이 있는지 찾아 함께 고친다.
-앱 안의 프론트 가이드도 이 파일의 규칙을 요약해 보여준다. 규칙을 바꾸면 같은 작업에서 그 규칙을 보여주는 가이드 화면도 고친다. (아래 "가이드"의 표)
+이 파일에서 말하는 프론트 가이드는 앱에서 빼서 `backup/`에 있다. (아래 "backup 폴더")
 
 ## 기술 구성
 
@@ -45,23 +45,23 @@
 
 ## 폴더 규칙
 
-| 만들려는 것                             | 위치                                                           |
-| --------------------------------------- | -------------------------------------------------------------- |
-| 업무의 화면, 컴포넌트, 팝업, API, 타입  | 업무 폴더 `src/features/<그룹>/<업무>/` (아래 "업무 폴더")     |
-| 메뉴에 없는 화면 (홈, 404)              | `src/features/<이름>/` (`home/Home.tsx`, `error/NotFound.tsx`) |
-| 프론트 가이드 화면                      | `src/features/guide/` (아래 "가이드")                          |
-| 업무와 상관없는 공통 화면 부품          | `src/components/common/`                                       |
-| 폼 입력 (Input, Select, Checkbox 등)    | `src/components/common/form/` (아래 "폼 입력")                 |
-| 날짜 입력 (DatePicker, DateRangePicker) | `src/components/common/calendar/` (아래 "폼 입력")             |
-| 화면 틀, 내비게이션                     | `src/components/layout/` (업무 화면을 감싸는 `Page` 포함)      |
-| API 공통 설정                           | `src/api/` (`axios.ts`)                                        |
-| 여러 곳이 공유하는 상태 (Zustand store) | 그 상태를 가진 기능의 폴더 (아래 "store를 두는 곳")            |
-| 업무가 아닌 공통 타입                   | `src/types/` (예: 페이징 `pageType.ts`)                        |
-| 여러 곳에서 쓰는 훅, 함수               | `src/hooks/`, `src/utils/`                                     |
-| 자동 라우터, 고정 화면의 경로           | `src/router/` (`AutoRouter.tsx`, `routes.ts`)                  |
-| 상수                                    | `src/constants/`                                               |
-| 전역 CSS, 디자인 토큰                   | `src/styles/`                                                  |
-| 이미지, 폰트                            | `src/assets/`                                                  |
+| 만들려는 것                             | 위치                                                                                           |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| 업무의 화면, 컴포넌트, 팝업, API, 타입  | 업무 폴더 `src/features/<그룹>/<업무>/` (아래 "업무 폴더")                                     |
+| 메뉴에 없는 화면 (홈, 고객 화면, 404)   | `src/features/<이름>/` (`home/Home.tsx`, `customer/CustomerHairLog.tsx`, `error/NotFound.tsx`) |
+| 앱에서 뺀 소스                          | `backup/` (아래 "backup 폴더")                                                                 |
+| 업무와 상관없는 공통 화면 부품          | `src/components/common/`                                                                       |
+| 폼 입력 (Input, Select, Checkbox 등)    | `src/components/common/form/` (아래 "폼 입력")                                                 |
+| 날짜 입력 (DatePicker, DateRangePicker) | `src/components/common/calendar/` (아래 "폼 입력")                                             |
+| 화면 틀, 내비게이션                     | `src/components/layout/` (업무 화면을 감싸는 `Page` 포함)                                      |
+| API 공통 설정                           | `src/api/` (`axios.ts`)                                                                        |
+| 여러 곳이 공유하는 상태 (Zustand store) | 그 상태를 가진 기능의 폴더 (아래 "store를 두는 곳")                                            |
+| 업무가 아닌 공통 타입                   | `src/types/` (예: 페이징 `pageType.ts`)                                                        |
+| 여러 곳에서 쓰는 훅, 함수               | `src/hooks/`, `src/utils/`                                                                     |
+| 자동 라우터, 고정 화면의 경로           | `src/router/` (`AutoRouter.tsx`, `routes.ts`)                                                  |
+| 상수                                    | `src/constants/`                                                                               |
+| 전역 CSS, 디자인 토큰                   | `src/styles/`                                                                                  |
+| 이미지, 폰트                            | `src/assets/`                                                                                  |
 
 - 한 곳에서만 쓰는 코드를 미리 공통 폴더에 두지 않는다. 두 번째로 쓰는 곳이 생길 때 옮긴다.
 
@@ -69,12 +69,14 @@
 
 업무 하나의 파일은 모두 그 업무 폴더 한 곳에 둔다. 폴더 구조는 URL과 같다. (`/system/user/list` → `src/features/system/user/`) URL 규칙은 아래 "URL 규칙"에 있다.
 
-| 파일                                        | 담는 것                                       | 업무당 개수 |
-| ------------------------------------------- | --------------------------------------------- | ----------- |
-| `UserList.tsx`, `UserDetail.tsx`            | 화면 (URL 하나 = 파일 하나). `export default` | 화면 수만큼 |
-| `UserSearchForm.tsx`, `UserSelectPopup.tsx` | 이 업무의 컴포넌트, 팝업                      | 필요한 만큼 |
-| `userApi.ts`                                | API 함수                                      | 1개         |
-| `userType.ts`                               | API 요청·응답 타입, 화면끼리 공유하는 타입    | 1개         |
+| 파일                                        | 담는 것                                                  | 업무당 개수   |
+| ------------------------------------------- | -------------------------------------------------------- | ------------- |
+| `UserList.tsx`, `UserDetail.tsx`            | 화면 (URL 하나 = 파일 하나). `export default`            | 화면 수만큼   |
+| `UserSearchForm.tsx`, `UserSelectPopup.tsx` | 이 업무의 컴포넌트, 팝업                                 | 필요한 만큼   |
+| `userApi.ts`                                | API 함수                                                 | 1개           |
+| `userType.ts`                               | API 요청·응답 타입, 화면끼리 공유하는 타입               | 1개           |
+| `userUtil.ts`                               | 이 업무의 계산 함수, 코드별 이름과 선택지                | 필요할 때 1개 |
+| `useUserForm.ts`                            | 이 업무의 여러 화면이 함께 쓰는 훅 (`useConsultForm.ts`) | 필요할 때 1개 |
 
 - 업무 폴더 안에 하위 폴더를 두지 않는다.
 - 파일명 앞에 업무 이름을 붙인다. (`List.tsx` ✕ → `UserList.tsx` ○) 업무가 많아지면 `List.tsx`가 여러 개 생겨 편집기 탭과 파일 찾기에서 구분할 수 없다.
@@ -93,6 +95,8 @@
 ### 공통 컴포넌트
 
 공통 컴포넌트(`src/components/common/`)는 쓰는 방법에 따라 두 가지로 나누고, 종류마다 구조를 다르게 둔다.
+
+- 이미 있는 공통 컴포넌트의 사용법(이름, 가져오는 경로, props, 기본값, 동작)은 바꾸지 않는다. 디자인에 맞출 때는 `theme.css`의 토큰과 컴포넌트 안쪽 스타일만 바꾼다.
 
 | 종류                     | 쓰는 방법                                                                  | 구조                                                                                                        | 예                                  |
 | ------------------------ | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | ----------------------------------- |
@@ -113,7 +117,7 @@
   - 컴포넌트도 쓰는 속성은 덮어쓰지 않고 합친다. `className`·`style`은 컴포넌트 값에 이어 붙이고, 이벤트(`onBlur` 등)는 내부 처리와 함께 받은 핸들러도 부르고, `aria-describedby`는 오류 문구 id와 함께 넣는다. 컴포넌트가 요소를 쓰면 `ref`를 덮어쓰지 말고 `useImperativeHandle`로 받은 `ref`에도 요소를 넘긴다.
   - 정의한 props가 대신 정하는 속성은 `Omit`으로 타입에서 뺀다. (`value`, `onChange`, `required`, `aria-invalid`, `Button`의 `aria-busy`, `Form`의 `ref`, 글자 입력의 `min`·`max`·`minLength`·`maxLength`) 타입으로는 받고 적용하지 않는 속성을 두지 않는다.
   - 폼 입력은 `className`만 라벨까지 감싼 바깥 틀(`Field`)에 붙이고, 나머지는 `<input>`·`<textarea>`에 붙인다.
-  - 여러 요소를 조합한 컴포넌트(`Grid`, `TabGroup`, `Paging`, `Tooltip`, `SearchPanel`, `Select`, `Checkbox`, `Radio`, `Switch`, `DatePicker` 등)는 대응하는 태그가 없어 정의한 props만 받는다.
+  - 여러 요소를 조합한 컴포넌트(`Grid`, `TabGroup`, `Paging`, `Tooltip`, `SearchPanel`, `Select`, `Checkbox`, `Radio`, `Switch`, `DatePicker`, `Card`, `StatCard`, `ProgressBar`, `ProgressRing`, `WeekCalendar` 등)는 대응하는 태그가 없어 정의한 props만 받는다.
 
 ### 폼 입력
 
@@ -165,7 +169,7 @@
     - 입력은 막지 않고 저장할 때 오류로 알린다. byte로 자르면 한글을 조합하는 중에 글자가 깨진다. 같은 이유로 `minLength`·`maxLength`는 받지 않는다.
     - `Textarea`는 `max`가 있으면 상자 오른쪽 아래에 글자 수(`12 / 100자`)를 보여주고, 넘으면 입력한 글자 수의 색을 바꾼다.
   - 공통 검사의 오류 문구는 입력의 `label`(없으면 `aria-label`)로 만든다. 이름 뒤의 조사는 `@/utils/stringUtil`의 `getJosa`가 고른다. 화면에서 이름이 바뀌는 문구를 만들 때도 이 함수를 쓴다.
-  - 폼 입력을 새로 만들면 `useFieldRule`로 검사 규칙을 `Form`에 올린다. 검사하는 props를 더하면 `validateUtil.ts`의 `validateField`와 가이드 폼 입력 화면의 "공통 검사 규칙" 표에도 더한다.
+  - 폼 입력을 새로 만들면 `useFieldRule`로 검사 규칙을 `Form`에 올린다. 검사하는 props를 더하면 `validateUtil.ts`의 `validateField`에도 더한다.
   - 입력은 받은 `error`를 그대로 보여준다. 값을 고친 칸의 오류는 화면의 `handleChangeForm`이 지운다. (`setFormError({ ...formError, [name]: "" })`) 입력이 오류를 알아서 숨기지 않는 것은, 숨기면 저장할 때 다시 보여줄 신호가 따로 필요해 화면 코드만 읽어서는 동작을 알 수 없기 때문이다.
   - 오류가 새로 생기면 그 칸으로 스크롤하고 포커스한다. 여러 칸에 한꺼번에 생기면 가장 앞의 칸으로 간다. 입력의 틀(`Field`)이 하므로 화면은 쓸 코드가 없다.
   - 화면 코드의 기준은 가이드 폼 입력 화면의 "공통 검사" 예제(`FormValidationExample.tsx`)다. `formRef`, `form`·`formError` state, `handleChangeForm`, `handleSave`를 그 모양 그대로 쓴다. 화면 검사를 더할 때의 기준은 "화면 검사 더하기" 예제(`FormValidationCustomExample.tsx`)다.
@@ -197,11 +201,14 @@ store는 한 폴더에 모아 두지 않고, 그 상태를 가진 기능의 폴�
 | ----------------------------------------------- | ------------------------------------------------------------------------------ |
 | 화면 틀의 상태 (화면 틀 UI, 메뉴, 열린 메뉴 탭) | `src/components/layout/` (`layoutStore.ts`, `menuStore.ts`, `menuTabStore.ts`) |
 | 함수로 호출하는 공통 컴포넌트의 상태            | 그 컴포넌트의 폴더 (`common/toast/toastStore.ts`)                              |
+| 여러 화면이 함께 쓰는 업무 상태                 | 업무 폴더 (`features/salon/timer/timerStore.ts`)                               |
 
 - 기능 폴더 안에 `store/` 같은 하위 폴더를 두지 않는다. 파일명의 접미어 `Store`로 구분한다.
 - 성격이 다른 상태는 한 기능 안에서도 store를 나눈다. (메뉴 데이터, 열린 메뉴 탭, 화면 틀 UI)
 - 다른 기능의 store도 가져다 쓴다. (라우터가 `menuStore`를, 입력 화면이 `menuTabStore`의 `setActiveMenuTabDirty()`를 씀) 단, 화면은 공통 컴포넌트의 store 대신 그 진입 파일을 쓴다. (위 "공통 컴포넌트")
 - 어느 기능에도 속하지 않는 앱 전체 상태가 생기면 둘 곳을 먼저 사용자와 의논한다.
+- 화면의 데이터는 store에 두지 않는다. 화면이 `useEffect`에서 `xxxApi.ts`의 함수를 불러 `useState`에 담는다. 백엔드가 생기기 전까지의 임시 결정이다.
+- 백엔드가 없는 동안 `xxxApi.ts`는 목업(`src/temp/data/`)을 `toTempResponse()`(`src/temp/tempUtil.ts`)로 감싸 돌려준다. 화면은 목업을 직접 가져오지 않는다.
 
 ### 타입을 두는 곳
 
@@ -218,74 +225,16 @@ store는 한 폴더에 모아 두지 않고, 그 상태를 가진 기능의 폴�
 - 함께 써야 의미가 있는 컴포넌트는 한 파일에 둔다. (`Button`과 `ButtonGroup`) 파일명은 기본이 되는 컴포넌트의 이름이다.
 - 그 파일 안에서만 쓰는 보조 컴포넌트는 같은 파일에 두고 export하지 않는다.
 - `src/utils/`에는 개발자가 화면을 만들 때 가져다 쓰는 함수만 둔다. 공통 화면(화면 틀, 라우터 등) 안에서만 쓰는 함수는 util로 빼지 않고 그것을 쓰는 파일 옆에 둔다.
-  - 유틸 파일은 다루는 값으로 나눈다. 날짜는 `dateUtil`, 그 밖의 형식이 정해진 값(숫자, 전화번호, 이메일, URL 등)의 표시 서식과 형식 검사는 `formatUtil`, 일반 문자열 처리(조사 등)는 `stringUtil`, 값 비교·정리는 `dataUtil`이다. 새 형식의 값(사업자번호 등)은 파일을 따로 만들지 않고 `formatUtil`에 더한다. 함수 한두 개짜리 파일이 값마다 늘어나지 않게 하기 위해서다. 날짜만 따로 두는 것은 계산 함수가 많기 때문이다.
+  - 유틸 파일은 다루는 값으로 나눈다. 날짜는 `dateUtil`, 그 밖의 형식이 정해진 값(숫자, 전화번호, 이메일, URL 등)의 표시 서식과 형식 검사는 `formatUtil`, 일반 문자열 처리(조사 등)는 `stringUtil`, 값 비교·정리는 `dataUtil`, 이미지 불러오기와 파일 내려받기는 `fileUtil`이다. 새 형식의 값(사업자번호 등)은 파일을 따로 만들지 않고 `formatUtil`에 더한다. 함수 한두 개짜리 파일이 값마다 늘어나지 않게 하기 위해서다. 날짜만 따로 두는 것은 계산 함수가 많기 때문이다.
   - 폼 입력이나 화면에서 형식을 검사할 때 정규식을 따로 쓰지 않고 `formatUtil`의 `validateXxx`를 쓴다. 폼의 공통 검사도 이 함수를 써서, 폼과 화면의 기준이 같아진다.
 - 백엔드가 생기기 전에 쓰는 임시 데이터는 `src/temp/data/`에 둔다. (메뉴 목업: `src/temp/data/menu.ts`) 백엔드가 연결되면 지운다.
 
-### 가이드
+### backup 폴더
 
-개발자가 앱 안에서 환경, 공통 컴포넌트, 유틸 사용법과 화면 템플릿을 보는 메뉴다. (메뉴 그룹 "프론트 가이드")
+시안에 없어 앱에서 뺀 메뉴의 소스를 `front/backup/`에 원래 폴더 구조 그대로 둔다. (프론트 가이드, 사용자, 열린 메뉴 탭, 빠른 이동)
 
-- 가이드 메뉴는 목업 메뉴와 로컬·개발 DB에만 넣고 운영 DB에는 넣지 않는다. 자동 라우터가 메뉴에 있는 화면만 라우트로 만들므로 주소로도 열리지 않는다. 코드에서 환경으로 나눠 숨기지 않는다.
-- 공통 컴포넌트(`src/components/common/`)나 화면 틀(`src/components/layout/`)을 고치면 같은 작업에서 그 가이드 화면도 고친다. 가져오기, Props 표, 예제, 이렇게 쓰세요가 실제 컴포넌트와 달라지지 않게 한다. 컴포넌트를 추가하면 가이드 화면과 메뉴도 추가한다. 개발자는 가이드를 보고 복사해 쓰므로, 가이드가 틀리면 틀린 코드가 화면에 퍼진다.
-- 유틸(`src/utils/`)을 고치면 같은 작업에서 그 유틸 화면(`util/UtilXxx.tsx`)도 고친다. 시그니처, 설명, 동작 표, 예제가 실제 함수와 달라지지 않게 한다. 유틸 파일을 추가하면 유틸 화면과 메뉴도 추가한다.
-- 이 지침의 규칙을 바꾸면 같은 작업에서 아래 표의 가이드 화면도 고친다. 가이드와 지침이 다르면 개발자는 어느 쪽이 맞는지 알 수 없다. 표에 없는 절을 새 가이드 화면에 담으면 표에 추가한다.
-
-  | 지침의 절                                                                                       | 가이드 화면 (`features/guide/front/`)             |
-  | ----------------------------------------------------------------------------------------------- | ------------------------------------------------- |
-  | 기술 구성, 명령, 환경 파일                                                                      | 개발 환경 (`start/StartEnvironment.tsx`)          |
-  | 폴더 규칙 (업무 폴더, 공통 컴포넌트)                                                            | 폴더 규칙 (`start/StartFolder.tsx`)               |
-  | 네이밍 규칙                                                                                     | 네이밍 규칙 (`start/StartNaming.tsx`)             |
-  | 코드 규칙 (코드 수준, 주석)                                                                     | 코드 규칙 (`start/StartCode.tsx`)                 |
-  | 🔧 표시한 규칙, 작업을 마칠 때 통과할 명령, 훅이 검사하는 규칙 (루트 지침의 "코드 스타일" 포함) | 소스 검사 (`start/StartCheck.tsx`)                |
-  | API 호출                                                                                        | API 호출 (`start/StartApi.tsx`)                   |
-  | URL 규칙, 화면 틀                                                                               | 화면 구성 (`start/StartLayout.tsx`)               |
-  | 화면 틀 중 `Page`, 일관성 중 화면 패턴의 구성                                                   | 화면 템플릿 (`template/TemplateXxx.tsx`)          |
-  | 폼 입력, 조회 조건, 스타일 중 공통 컴포넌트를 쓰는 규칙                                         | 그 컴포넌트의 화면 (`component/ComponentXxx.tsx`) |
-  | 위 절들의 요약 (소스 구조, 꼭 지킬 규칙 등)                                                     | 개요 (`start/StartOverview.tsx`)                  |
-  | 가이드 (가이드 화면을 만들고 고치는 규칙)                                                       | 가이드 작성법 (`writing/WritingMethod.tsx`)       |
-  | 가이드 중 가이드 컴포넌트의 쓰임 (놓는 자리, props)                                             | 가이드 컴포넌트 (`writing/WritingComponent.tsx`)  |
-  - Claude가 이 파일을 고치면 훅(`.claude/hooks/remind-front-guide.mjs`)이 이 표를 보고 가이드 화면도 고치라고 알린다.
-
-- 가이드 화면은 메뉴 그룹마다 폴더를 둔다. 시작하기(지침을 설명하는 화면)는 `front/start/`, 공통 컴포넌트는 `front/component/`, 유틸은 `front/util/`, 화면 템플릿(공통 컴포넌트를 조합한 화면 종류별 구성)은 `front/template/`, 가이드 작성(가이드를 만드는 법과 가이드 컴포넌트)은 `front/writing/`이다. 가이드 컴포넌트(`GuideXxx.tsx`)는 다섯 그룹이 함께 쓰므로 `src/features/guide/`에 둔다.
-- 화면 파일은 URL 규칙을 따른다. (`/guide/front/component/button` → `features/guide/front/component/ComponentButton.tsx`)
-- 가이드 화면들이 함께 쓰는 가이드 컴포넌트(`GuidePage`, `GuideComponentPage`, `GuideExample`, `GuidePropsTable` 등)와 `guideXxxUtil.ts`는 `src/features/guide/`에 둔다.
-- 화면의 내용은 화면에 보이는 순서대로 가이드 컴포넌트의 children으로 쓴다. props에는 이름과 값(`title`, `file`, `name`, `type` 등)만 넘기고, 화면에 보이는 글은 children으로 쓴다. 내용을 변수에 모아 두고 그리지 않는다. 화면 파일만 읽어도 화면의 모양을 알 수 있게 하기 위해서다.
-  - 제목 아래 설명은 `GuideDescription`을 제목이 있는 가이드 컴포넌트(화면 틀, 구역, 표)의 첫 번째 자식으로 둔다. 구역의 제목과 공통 설명은 구역 컴포넌트가 넣으므로, `GuideDescription`에는 그 화면에만 해당하는 설명을 쓴다.
-  - 표(`GuidePropsTable`, `GuideFunctionTable`)는 children의 `GuideProp`, `GuideFunction`을 읽어 `<tr>`을 직접 만든다. `Grid`는 `<tbody>` 바로 아래의 `<tr>`만 행으로 그리기 때문이다. 그래서 행을 보조 컴포넌트로 감싸지 않는다. 여러 표가 같은 행을 함께 쓰면 그 행들을 Fragment 상수(`XXX_PROP_ROWS`)로 둔다. (`ComponentDate.tsx`의 `FORM_FIELD_PROP_ROWS`)
-  - 가이드 컴포넌트를 놓을 자리가 아닌 곳에 두거나(표 밖의 `GuideProp` 등), 가리키는 대상이 화면에 없거나, 한 화면에 같은 제목이 둘이면 화면에 빨갛게 알린다. 빌드는 잡지 못하므로 가이드를 고치면 화면을 열어 빨간 표시가 없는지 확인한다.
-- 모든 가이드 화면은 `GuidePage`로 시작한다. 공통 컴포넌트 화면은 `GuideComponentPage`, 유틸 화면은 `GuideUtilPage`로 시작한다. 셋 다 화면 머리(`PageHeader`)와 목차를 그린다.
-  - 구역(`GuideSection`)과 소제목(`GuideHeading`)의 제목이 목차 항목과 바로가기 대상 이름이 된다. 목차에 넣는 제목은 이 가이드 컴포넌트로만 만든다.
-- 가이드의 표는 `Grid`로 그린다. 설명 표는 `GuideTable` 안에 `<thead>`·`<tbody>`를 쓰고, 행의 첫 칸이 항목 이름이면 `<th scope="row">`로 쓴다. Props 표는 `GuidePropsTable`, 함수 표는 `GuideFunctionTable`을 쓴다. 업무 화면과 같은 표 모양과 모바일 카드를 쓰기 위해서다.
-  - 예외: 화면을 작게 흉내 낸 그림 안의 표 (`StartLayout.tsx`의 결과 화면 그림)
-- 화면을 흉내 낸 그림에 영역 번호를 붙여 표로 설명할 때는 `GuideAreaView`로 그림과 영역 표를 함께 그리고, 그림의 영역은 `GuideArea`·`GuideAreaLabel`로 그린다. (`GuideArea.tsx`, 기준은 `StartLayout.tsx`) 마우스를 올리면 그림과 표에 같은 영역이 표시되고, 번호를 누르면 서로 옮겨 간다. 마우스 올림만 있으면 모바일에서 오갈 수 없어 번호로도 잇는다.
-  - 그림은 회색 상자가 아니라 실제 화면을 작게 그린 예제 화면으로 그린다. 영역이 실제 화면의 어디인지 바로 알 수 있게 하기 위해서다.
-  - 예외: 영역 표의 행은 children이 아니라 배열(`rowList`)로 넘긴다. 마우스를 올린 영역을 행에 표시해야 하기 때문이다.
-- 예외: 예제 파일은 업무 폴더 안의 `example/<화면>/` 하위 폴더에 둔다. `<화면>`은 그 예제를 쓰는 가이드 화면 URL의 마지막 구간이다. (`/guide/front/component/form` → `example/form/`) 컴포넌트 하나에 예제가 열 개 넘게 생겨, 화면 파일 옆에 두면 화면 파일을, 한 폴더에 모으면 그 화면의 예제를 찾기 어렵기 때문이다.
-  - 예제를 한 파일에 모으지 않는다. 예제 카드(`GuideExample`)는 `file`에 적은 이름으로 화면의 예제 폴더에서 파일을 찾아, 그 파일이 내보내는 컴포넌트를 실행하고 원문을 보여준다. 화면 파일은 예제를 import하지 않는다.
-  - 파일명은 대상(컴포넌트, 함수) + 내용 + `Example`이다. (`ButtonSizeExample.tsx`, `AddMonthsExample.tsx`) PC·모바일의 소스가 다르면 끝에 `PC` / `MO`를 붙이고, `file`에는 붙이기 전 이름을 적는다.
-- 예제 파일은 실제로 돌아가는 컴포넌트 하나다. 화면에 보여줄 부분만 `// @guide-start` ~ `// @guide-end`로 감싼다. JSX 안에서는 같은 글을 JSX 주석으로 쓴다.
-  - 예제 코드도 이 지침을 그대로 지킨다. 개발자가 복사해 쓰기 때문이다.
-  - 다른 컴포넌트 안에 두는 컴포넌트(표의 행, 카드 안의 도움말 등)의 예제는 상위 컴포넌트를 구역까지 함께 보여주고, 예제 카드의 `focus`에 그 컴포넌트 이름을 적어 코드의 그 줄을 칠한다. 어디에 넣는지 코드만 보고 알 수 있게 하기 위해서다. 화면의 틀(`GuideComponentPage` 등)은 보여주지 않는다.
-  - 고친 예제는 브라우저에서 sucrase로 변환해 실행한다. 예제가 가져올 수 있는 파일은 `components/`, `utils/`, `constants/`, `temp/data/` 아래 파일과 가이드 컴포넌트(`features/guide/` 바로 아래 파일)뿐이다. (`guideCodeUtil.ts`의 `MODULE_LOADER_MAP`)
-  - 예제 카드의 실행 결과 안에 그린 가이드 컴포넌트(가이드 컴포넌트 화면의 예제)는 그 화면의 목차와 바로가기 대상으로 모으지 않는다. (`GuidePage.tsx`의 `findOwnElementList`) 예제 결과 안의 표가 가리키는 예제는 바깥 화면의 예제 카드(보통 그 예제 자신)를 가리키게 쓴다.
-- 공통 컴포넌트 화면은 `GuideComponentPage` 안에 Props(`GuidePropsSection`) → 예제(`GuideExampleSection`) → 이렇게 쓰세요(`GuideUsageSection`) 순서로 둔다. 기준은 `ComponentButton.tsx`다.
-  - `GuideComponentPage`에는 컴포넌트 파일의 경로(`path`)만 적는다. 가져오기 구역(import 줄, 파일, 종류, 안에서 쓰는 것)은 그 파일을 읽어 만든다. (`guideImportUtil.ts`) import 줄은 그 파일이 내보내는 값과 다시 내보내는 타입(`export type { … }`)이고, 진입 파일이 다시 내보내면 진입 파일에서 가져온다. `main.tsx`에 한 번만 놓는 컴포넌트(`Toast` 등)는 빼고, 이런 컴포넌트가 있으면 함수로 호출하는 컴포넌트로 본다. 경로로 만든 줄이 맞지 않을 때만 `importCode`를 직접 적는다.
-  - 예외: Icon 화면은 예제 다음에 아이콘 목록 구역(`GuideSection`)을 둔다.
-  - 예외: 폼 입력 화면과 조회 조건 화면은 Props와 예제 구역 대신 컴포넌트마다 구역(`GuideComponentSection`)을 두고, 그 안에 Props 표와 그 컴포넌트의 예제를 둔다. 컴포넌트가 여러 개라 Props와 예제를 따로 모으면 한 컴포넌트의 설명이 멀리 떨어지기 때문이다.
-- 유틸 화면은 공통 컴포넌트 화면과 같은 구조로, `GuideUtilPage` 안에 함수(`GuideFunctionSection` > `GuideFunctionTable`) → 예제(`GuideExampleSection`) → 이렇게 쓰세요(`GuideUsageSection`) 순서로 둔다. 기준은 `UtilDate.tsx`다.
-  - `GuideUtilPage`에는 유틸 파일의 경로(`path`)만 적는다. 함수 표는 유틸 파일이 내보내는 함수와 행(`GuideFunction`)을 견줘, 빠뜨린 함수나 없는 함수를 화면에 알린다.
-  - 행(`GuideFunction`)에는 한 줄 설명, 파라미터(`GuideParam`), 반환값(`GuideReturn`), 함께 보기(`GuideSee`)를 둔다. 길게 설명할 동작(읽는 규칙, 주의할 입력 등)은 예제 카드의 설명에 쓴다. 표 칸이 길어지면 읽기 어렵기 때문이다.
-  - 입력에 따른 결과는 예제 카드 안의 `GuideCase`로 둔다. 결과는 함수를 실제로 불러 확인한 값을 쓴다. 손으로 계산한 값이 틀리면 개발자가 그대로 믿는다.
-  - 설명은 소스의 JSDoc보다 자세히 쓴다. JSDoc은 편집기 툴팁에 보이므로 짧게 두고, 언제 쓰는지, 알아 둘 동작, 경계에 있는 입력의 결과는 가이드에 쓴다. 파라미터 이름과 설명이 바뀐 것은 화면이 잡지 못하므로 함수를 고칠 때 함께 맞춘다.
-- Props 표의 모든 prop(`className` 포함)과 함수 표의 모든 함수에 그것을 실제로 쓰는 예제를 둔다. 표의 행은 `example`에 그 예제의 파일 이름을 적는다. 여러 예제가 쓰면 배열로 적는다. 이렇게 쓰세요 같은 예제가 아닌 곳을 가리키지 않는다. 개발자는 표에서 예제로 가서 코드를 복사해 쓰기 때문이다.
-  - 표와 예제를 잇는 정보는 행의 `example` 한 곳에만 적는다. 예제 카드의 prop·함수 버튼은 자기를 가리키는 행에서 자동으로 만든다. `example`은 필수라 빠뜨리면 빌드가 실패한다.
-  - 값을 골라 쓰는 prop(`size`, `variant`, `type` 등)이 값마다 화면 모양이 다르면, 그 prop이 가리키는 예제에서 모든 값을 나란히 보여준다. 기본값도 생략하지 않고 쓴다. 개발자가 값마다 어떻게 보이는지 비교해 고르기 때문이다. 동작만 다른 값(`trigger`, 버튼의 `type` 등)은 예외다.
-- 화면 템플릿 화면은 `GuidePage` 안에 화면 구성(영역 표, 뼈대 코드) → 배치(PC·모바일) → 예제(`GuideExampleSection`) → 이렇게 쓰세요(`GuideUsageSection`) 순서로 둔다. 기준은 `TemplateList.tsx`다. 화면 종류에 따라 배치와 예제 사이에 구역을 더한다. (목록의 조회와 페이징의 흐름, 입력의 묶기)
-  - 예제는 `Page`로 감싼 화면 하나를 그대로 담는다. 개발자가 예제를 복사해 새 화면을 시작하기 때문이다. 예제 파일명은 `Template` + 화면 종류 + 내용 + `Example`이다. (`TemplateListBasicExample.tsx`) 공통 컴포넌트의 예제(`FormBasicExample.tsx`)와 이름이 겹치지 않게 하기 위해서다.
-  - 공통 컴포넌트, 화면 틀, 업무 화면의 규칙을 바꾸면 화면 템플릿의 예제도 그 규칙에 맞게 고친다.
-- 가이드 컴포넌트(`src/features/guide/`의 `GuideXxx`)의 props를 바꾸거나 가이드 컴포넌트를 추가하면 같은 작업에서 가이드 컴포넌트 화면(`WritingComponent.tsx`)의 그 컴포넌트 구역(화면의 위치, props 표, 예제 `writing/example/component/`)도 고친다. 가이드를 쓰는 개발자는 이 화면을 보고 props를 고른다. 가이드 화면 그림(`GuideScreenPicture.tsx`)의 영역 번호를 바꾸면 가이드 작성법의 가이드 화면 구성 표와 위치 그림(`GuideScreenLocator`의 `no`)도 함께 고친다.
-- Icon 화면의 아이콘 목록 데이터(`front/component/iconList.json`, 분류·태그·별칭·그림)는 Lucide 저장소에서 만든 것이다. 손으로 고치지 않는다. `lucide-react` 패키지에는 분류와 태그가 없고, 아이콘마다 파일이 나뉘어 있어 목록이 `lucide-react`로 그리면 파일 요청이 2천 번 넘게 일어나기 때문이다.
+- `src/`에서 `backup/`의 파일을 import하지 않는다. 빌드, 타입 검사, 린트에 포함되지 않는다.
+- 공통 컴포넌트를 쓰는 방법과 예제는 `backup/src/features/guide/front/component/`에서, 화면 템플릿은 `backup/src/features/guide/front/template/`에서 읽는다.
 
 ## 네이밍 규칙
 
@@ -299,7 +248,7 @@ store는 한 폴더에 모아 두지 않고, 그 상태를 가진 기능의 폴�
 | 버튼                | 없음           |                                               | `Button.tsx`                                                 |
 | 입력 요소           | 없음           |                                               | `Input.tsx`, `InputNumber.tsx`, `Select.tsx`, `Checkbox.tsx` |
 | 창                  | 없음           |                                               | `Confirm.tsx`, `Alert.tsx`                                   |
-| 화면 틀, 내비게이션 | 없음           | 부품 이름 그대로. `components/layout/`의 파일 | `Layout.tsx`, `Header.tsx`, `MenuTreePC.tsx`, `Page.tsx`     |
+| 화면 틀, 내비게이션 | 없음           | 부품 이름 그대로. `components/layout/`의 파일 | `Layout.tsx`, `Header.tsx`, `Menu.tsx`, `Page.tsx`           |
 | 그 밖의 공통 UI     | 그 부품의 종류 |                                               | `SplitView.tsx`, `SaveBar.tsx`, `StatusBadge.tsx`            |
 | 유틸                | 접미어 `Util`  |                                               | `menuUtil.ts`, `dateUtil.ts`                                 |
 | API                 | 접미어 `Api`   |                                               | `userApi.ts`, `menuApi.ts`                                   |
@@ -313,7 +262,7 @@ store는 한 폴더에 모아 두지 않고, 그 상태를 가진 기능의 폴�
 - 파일명의 대상은 단수형으로 쓴다. (`userApi.ts`) URL도 단수형이다.
 - 아이콘만 있는 버튼을 따로 만들지 않는다. `Button`의 옵션으로 넣는다. 접미어가 없어 `Icon`과 이름이 겹치기 때문이다.
 - 상수 파일에는 접미어를 붙이지 않는다. (`routes.ts`, `env.ts`)
-- PC 전용, 모바일 전용으로 나눈 컴포넌트는 이름 끝에 대문자 `PC` / `MO`를 붙인다. (`LeftPC.tsx`, `MenuMO.tsx`) 반응형으로 한 파일이면 붙이지 않는다. (`Header.tsx`) 같은 기능의 PC·모바일 파일이 이름순으로 나란히 놓인다.
+- PC 전용, 모바일 전용으로 나눈 컴포넌트는 이름 끝에 대문자 `PC` / `MO`를 붙인다. (`LeftPC.tsx`, `LeftMO.tsx`) 반응형으로 한 파일이면 붙이지 않는다. (`Header.tsx`, `Menu.tsx`) 먼저 `lg:` 클래스로 한 파일에 만들고, 구조가 달라 한 파일로 만들기 어려울 때만 나눈다. 같은 기능의 PC·모바일 파일이 이름순으로 나란히 놓인다.
 
 ### 함수명
 
@@ -329,6 +278,8 @@ store는 한 폴더에 모아 두지 않고, 그 상태를 가진 기능의 폴�
 | 추가      | `add`      | `create`, `insert`, `regist`, `register`는 쓰지 않음                    | `addUser`, `addCodeRow`, `addTab` |
 | 수정      | `update`   |                                                                         | `updateMenu`                      |
 | 삭제      | `delete`   | `remove`는 쓰지 않음                                                    | `deleteCode`, `deleteLayer`       |
+| 취소      | `cancel`   | 기록은 남기고 상태만 취소로 바꿈. 지우면 `delete`                       | `cancelReservation`               |
+| 완료      | `complete` | 진행 중인 일을 끝냄                                                     | `completeTimer`                   |
 | 저장      | `save`     | 추가·수정·삭제를 구분하지 않고 저장                                     | `saveMenu`, `savePermissionList`  |
 | 찾기      | `find`     | 목록에서 하나를 찾음                                                    | `findMenuByPath`                  |
 | 걸러내기  | `filter`   |                                                                         | `filterVisibleMenuList`           |
@@ -351,6 +302,9 @@ store는 한 폴더에 모아 두지 않고, 그 상태를 가진 기능의 폴�
 | 초기화    | `reset`    |                                                                         | `resetFilter`                     |
 | 복원      | `restore`  |                                                                         | `restoreFocus`                    |
 | 재시작    | `restart`  |                                                                         | `restartTargetScrollTimer`        |
+| 재시도    | `retry`    | 실패한 일을 다시 함                                                     | `retryFranchiseSync`              |
+| 연결      | `connect`  |                                                                         | `connectFranchiseStore`           |
+| 중지      | `stop`     | 반복 실행을 멈춤                                                        | `stopTimerList`                   |
 | 다운로드  | `download` |                                                                         | `downloadUserExcel`               |
 | 업로드    | `upload`   |                                                                         | `uploadUserExcel`                 |
 | 스크롤    | `scroll`   |                                                                         | `scrollToTarget`                  |
@@ -390,8 +344,12 @@ store는 한 폴더에 모아 두지 않고, 그 상태를 가진 기능의 폴�
 | 여부        | `yn`          | `useYn`                        |
 | 개수        | `cnt`         | `userCnt`, `totalCnt`          |
 | 순서        | `seq`         | `sortSeq`                      |
+| 시각        | `tm`          | `startTm`                      |
+| 초          | `sec`         | `remainSec`                    |
+| 분          | `min`         | `takeMin`                      |
+| 금액        | `amt`         | `monthSalesAmt`                |
 | 등록 / 수정 | `reg` / `mod` | `regDtm`, `modDtm`             |
-| PC / 모바일 | `PC` / `MO`   | `LeftPC`, `MenuMO`             |
+| PC / 모바일 | `PC` / `MO`   | `LeftPC`, `LeftMO`             |
 
 - 예외: `today`, `birthday`는 그대로 쓴다. (`todayDt`, `birthDt`로 쓰지 않는다)
 - 예외: 공통 응답의 페이징 전체 건수는 `total`로 쓴다. (`paging.total`) 백엔드와 정한 이름이다.
@@ -505,7 +463,7 @@ type ButtonProps = ComponentProps<"button"> & {
 import { ROUTES } from "@/router/routes";
 
 /** 메뉴 트리의 최대 깊이 */
-const MAX_MENU_DEPTH = 5;
+const MAX_MENU_DEPTH = 2;
 
 /**
  * 메뉴 경로로 메뉴를 찾는다.
@@ -533,6 +491,7 @@ export function findMenuByPath(menuList: MenuType[], path: string) {
 - 스타일은 Tailwind 클래스로 쓴다. CSS 모듈(`*.module.css`)은 쓰지 않는다.
 - 설정 파일(`tailwind.config.js`)은 없다. `src/styles/global.css`가 Tailwind를 불러오고, `src/styles/theme.css`의 `@theme`에 디자인 토큰을 둔다.
 - 색은 `theme.css`의 토큰으로 쓴다. (`bg-primary`, `border-border`) 임의의 값(`bg-[#2563eb]`)을 클래스에 직접 쓰지 않는다. 필요한 색이 없으면 토큰을 추가한다.
+- 공통 컴포넌트의 기본 색과 선택된 상태의 색은 기본 강조색(`primary`, 버건디)으로 한다. 회색이나 다른 색은 뜻이 있을 때(위험, 성공, 누를 수 없음 등)만 쓴다.
 - 간격, 둥근 모서리, 글자 크기는 Tailwind 기본값을 쓴다. (`p-4` = 16px) 기본값에 없는 값이 필요할 때만 토큰을 추가한다.
 - CSS 파일은 Tailwind로 표현하기 어려운 경우에만 쓴다. (복잡한 애니메이션, 외부 라이브러리 스타일 덮어쓰기) `src/styles/`에 두고 `global.css`에서 불러온다.
 - 전역 규칙은 `@layer base` 안에 쓴다. 레이어 밖에 쓴 규칙은 Tailwind 클래스보다 우선해서, 클래스를 붙여도 바뀌지 않는다.
@@ -541,7 +500,7 @@ export function findMenuByPath(menuList: MenuType[], path: string) {
 - 공통 컴포넌트에 넘기는 `className`은 배치(바깥 여백, 너비, 정렬)에만 쓴다. 크기와 색 같은 모양은 props(`variant`, `size`)로 고른다. 컴포넌트 안의 기본 클래스와 같은 속성을 `className`으로 다시 지정하면 어느 쪽이 적용될지 보장되지 않는다.
 - 조건에 따라 클래스를 붙일 때는 템플릿 문자열을 쓴다. (`` `cursor-pointer ${isSelected ? "bg-primary-soft" : ""}` ``)
 - 아이콘은 `Icon` 컴포넌트에 이름을 넘겨 그린다. (`<Icon name="trash" />`) 이름은 가이드의 Icon 화면 아이콘 목록에서 고른다. Lucide의 예전 이름(별칭, `trash-2` 등)은 다음 버전에서 빠질 수 있으므로 쓰지 않는다.
-- 작업 버튼(조회, 추가, 수정, 삭제, 행 추가, 행 삭제, 저장, 취소, 초기화, 복원, 다운로드, 업로드)은 `Button`에 `action`을 주고 아이콘, 색, 모양(`variant`)을 따로 넘기지 않는다. `action`이 기본 아이콘, 톤(기본·강조·위험), 모양을 정하므로 같은 작업의 버튼이 어느 화면에서나 같아진다. 기본과 다르게 해야 할 때만 `icon`(`null`이면 아이콘 없음)이나 `variant`를 준다. (확인창의 채운 삭제 버튼, 목록 행의 `ghost` 버튼)
+- 작업 버튼(조회, 추가, 수정, 삭제, 행 추가, 행 삭제, 저장, 취소, 초기화, 복원, 다운로드, 업로드)은 `Button`에 `action`을 주고 아이콘, 색, 모양(`variant`)을 따로 넘기지 않는다. `action`이 기본 아이콘, 톤(강조·위험), 모양을 정하므로 같은 작업의 버튼이 어느 화면에서나 같아진다. 기본과 다르게 해야 할 때만 `icon`(`null`이면 아이콘 없음)이나 `variant`를 준다. (확인창의 채운 삭제 버튼, 목록 행의 `ghost` 버튼)
 - 공통 컴포넌트의 크기 props는 모두 같은 방식으로 받는다.
   - `size`는 단계 `xs` / `sm` / `md` / `lg` / `xl`이다. 기본은 `md`다. (알림·확인창과 업무 팝업은 기본이 없고, 없으면 내용에 맞춤) 컴포넌트에 꼭 필요한 단계만 더한다. (업무 팝업의 `full`)
   - 단계에 없는 크기는 `width`(·`height`)로 지정한다. 숫자는 px이고, 지정하면 `size`보다 우선한다.
@@ -571,6 +530,7 @@ export function findMenuByPath(menuList: MenuType[], path: string) {
 - 여러 부품이 함께 쓰고 앱을 쓰는 동안 거의 바뀌지 않는 서버 데이터는 store에 받아 둔다. (지금은 메뉴: `components/layout/menuStore.ts`의 `loadMenuList()`, 나중에 공통코드 후보)
   - 그 데이터에서 찾는 함수도 같은 store 파일에 둔다. (`findMenu()`, `findScreenMenu()` 등)
   - 받아 넣는 함수는 `load` + 대상이다. 그 데이터를 바꾼 화면은 저장한 뒤 이 함수를 다시 부른다.
+  - 시술 타이머는 화면을 옮겨도 시간이 가야 하고 상단 막대의 알림도 함께 쓰므로 store에 둔다. (`features/salon/timer/timerStore.ts`)
   - 그 밖의 서버 데이터를 store에 넣으려면 먼저 사용자와 의논한다.
 
 ## API 호출
@@ -618,11 +578,11 @@ export function findMenuByPath(menuList: MenuType[], path: string) {
   | `/system/auth/role/list`    | `src/features/system/auth/role/RoleList.tsx`         |
   | `/system/code-group/detail` | `src/features/system/code-group/CodeGroupDetail.tsx` |
 
-- 메뉴를 누르면(사이드바, 전체 메뉴, 빠른 이동) 그 메뉴의 대표 화면(`primary: "Y"`)이 열린다.
+- 메뉴를 누르면(사이드바, 전체 메뉴) 그 메뉴의 대표 화면(`primary: "Y"`)이 열린다.
   - 대표 화면은 메뉴의 화면 목록(`screens`)에 1개여야 한다. 메뉴·화면을 등록할 때 지킨다.
   - 대표 화면이 없으면 첫 번째 화면을 연다. 여러 개면 그중 첫 번째를 연다.
 - 같은 URL이 메뉴 데이터에 여러 번 나오면 모두 `component`가 없거나 모두 같은 `component`여야 한다. 메뉴·화면을 등록할 때 지킨다. 라우터는 검사하지 않고 라우트를 한 번만 만든다.
-- 메뉴에 없는 화면(홈, 404)은 추론하지 않고 라우터에 직접 연결한다.
+- 메뉴에 없는 화면(홈, 고객 화면, 404)은 추론하지 않고 라우터에 직접 연결한다. 홈과 404는 `AutoRouter.tsx`, 고객 화면은 화면 틀이 달라 `App.tsx`에 둔다.
 - 에러 화면
 
   | 경우                             | 화면                                                                                                                                      |
@@ -639,37 +599,39 @@ export function findMenuByPath(menuList: MenuType[], path: string) {
 - 화면 모드는 폭으로 나눈다. 1024px 이상은 PC, 1023px 이하는 모바일(태블릿 포함)이다. Tailwind의 `lg:`가 PC다.
   - 모양은 `lg:` 클래스로 나눈다. 스크립트로 나눠야 할 때만 `useDevice()`(`src/hooks/useDevice.ts`)의 `isPC`·`isMobile`을 쓴다. `useLayoutStore`의 `isMobile`을 직접 읽거나 `matchMedia`를 쓰지 않는다. 판단 기준을 바꿀 때 `useDevice`만 고치게 하기 위해서다.
   - 부정형(`!isPC`, `!isMobile`)으로 쓰지 않고 맞는 쪽 이름을 쓴다. 둘은 서로 반대 값이다.
-  - effect 안에서 화면 모드를 읽어야 하면 컴포넌트 맨 위에서 `useDevice()`로 받고 `useEffectEvent`로 읽는다. (`Layout.tsx`) 의존성에 넣으면 화면 모드가 바뀔 때마다 effect가 다시 돈다.
+  - effect 안에서 화면 모드를 읽어야 하면 컴포넌트 맨 위에서 `useDevice()`로 받고 `useEffectEvent`로 읽는다. 의존성에 넣으면 화면 모드가 바뀔 때마다 effect가 다시 돈다.
   - PC 기준 폭은 `theme.css`의 `--breakpoint-lg` 한 곳에 있다. `lg:` 클래스와 `useDevice`(`layoutStore`)가 이 값을 함께 쓴다.
   - 가이드 예제의 모바일 미리보기 상자는 PC 화면 안에 있어 창 폭으로는 모바일인지 알 수 없다. `useDevice()`와 화면 폭 클래스(`global.css`)만 이 상자를 모바일로 본다.
   - Claude가 `src/` 파일을 고치면 훅(`.claude/hooks/check-front-rule.mjs`)이 `useDevice` 밖에서 화면 모드를 직접 읽는 줄을 찾아 알린다.
-  - PC: 왼쪽 메뉴(`LeftPC`) + 오른쪽(`Header`, 열린 메뉴 탭 `MenuTabPC`, 화면)
-  - 모바일: `Header` + 화면 + 하단 탭바(`BottomMO`), 전체 메뉴(`MenuMO`)
-  - 모바일은 스크롤을 200px 넘게 내린 상태에서 스크롤하는 동안 하단 탭바 오른쪽 위에 맨 위로 버튼(`ScrollTopMO`)이 나타나고, 스크롤을 멈추고 2초가 지나면 사라진다.
-- 대시보드(`/`, `features/home/Home.tsx`)는 메인 화면이다. 메뉴가 아니므로 메뉴 데이터와 메뉴(왼쪽 메뉴, 전체 메뉴)에 넣지 않는다.
-  - 로고를 누르거나, 대시보드 탭(PC)·하단 탭바의 홈(모바일)을 눌러 간다.
-  - 로그인 기능이 생기면 로그인한 뒤 처음 보는 화면이다.
-- 메뉴는 최대 5단계다. 넘는 메뉴는 받을 때 버리고 콘솔에 에러를 남긴다. (`components/layout/menuStore.ts`)
-- 열린 메뉴 탭 (PC)
-  - 메뉴 하나가 탭 하나다. 같은 메뉴 안의 화면 이동(목록 → 상세)은 그 탭 안에서 일어나고, 탭 이름은 메뉴 이름이다.
-  - 탭을 옮겨 다녀도 각 탭의 화면 상태(입력값 포함)가 남는다. 메뉴를 누르면 그 탭의 화면을 새로 그린다.
-  - 스크롤은 모든 탭이 페이지(`window`) 하나를 같이 쓴다. 그래서 탭을 떠날 때의 위치를 `menuTabStore`에 적어 두고, 탭으로 돌아오면 그 위치로 되돌린다. 메뉴를 누르거나 같은 탭 안에서 화면을 옮기면 맨 위로 간다. 화면은 스크롤 위치를 직접 다루지 않는다.
-  - 새로고침해도 열린 탭과 각 탭의 주소·`state`가 남는다. 입력 중이던 값은 남지 않는다.
-  - 주소를 직접 입력해 들어오면(새로고침 제외) 그 주소의 탭 하나만 연다.
-  - 같은 URL이 두 메뉴에 있으면, 메뉴를 눌렀을 때는 누른 메뉴의 탭이, 주소로 들어왔을 때는 첫 번째 메뉴의 탭이 열린다.
-  - 탭 개수는 제한하지 않는다. 우클릭하면 왼쪽 탭 닫기, 오른쪽 탭 닫기, 전체 닫기가 나온다. 대시보드(홈) 탭은 맨 앞에 고정되고 닫히지 않는다.
-- 모바일은 탭 없이 지금 화면 하나만 둔다. 다른 메뉴로 가면 이전 화면 상태는 남지 않는다.
+  - PC: 왼쪽 메뉴(`Menu`) + 오른쪽(`Header`, 화면)
+  - 모바일: `Header` + 화면 + 메뉴 링크(`MenuLink`) + 하단 탭바(`Menu`). 왼쪽 메뉴와 하단 탭바는 한 컴포넌트다
+  - 모바일은 스크롤을 200px 넘게 내린 상태에서 스크롤하는 동안 하단 탭바 오른쪽 위에 맨 위로 버튼(`ScrollTop`)이 나타나고, 스크롤을 멈추고 2초가 지나면 사라진다.
+- 왼쪽 메뉴와 하단 탭바는 지금 화면이 속한 1단계 그룹의 메뉴만 보여준다. 디자이너 메뉴는 `homeYn`이 `Y`인 그룹이다.
+  - 하단 탭바에는 메뉴 데이터에 짧은 이름(`labelMO`)이 있는 메뉴만 둔다. 나머지 메뉴와 다른 그룹의 메뉴는 화면 맨 아래의 링크(`MenuLink`)로 간다.
+- 오늘의 살롱(`/`, `features/home/Home.tsx`)은 메인 화면이다. 메뉴 데이터에 넣지 않고, 화면 틀이 디자이너 메뉴의 맨 앞에 직접 둔다.
+  - 로그인 기능이 생기면 로그인한 뒤 처음 보는 화면이다. 디자이너 메뉴가 없는 본사 관리자는 맨 앞 메뉴의 화면을, 고객은 헤어 기록을 처음 본다.
+- 역할은 본사 관리자(`HQ`), 원장(`OWNER`), 디자이너(`DESIGNER`), 고객(`CUSTOMER`)이다. 역할마다 메뉴 API가 돌려주는 메뉴가 다르고, 받은 메뉴의 화면만 라우트가 생겨 나머지 주소는 404가 된다. 화면에서 역할을 보고 메뉴를 숨기지 않는다.
+  - 로그인이 생기기 전까지 화면 맨 아래의 역할 버튼(`RoleSwitch`)으로 역할을 바꾼다. 기본은 원장이다. 역할별 메뉴는 `src/temp/data/role.ts`에서 정한다.
+  - 화면 아래에 붙는 요소는 역할 버튼에 가리지 않게 `bottom-role`이나 `var(--spacing-role)`만큼 띄운다.
+- 고객 화면(`/customer/...`, `features/customer/`)은 메뉴와 직원용 상단 막대가 없는 `CustomerLayout`(`components/layout/CustomerLayout.tsx`) 안에 그린다. 머리말이 없으므로 `Page`를 쓰지 않고, 영역 사이 간격은 `CustomerLayout`이 정한다.
+  - 고객 화면은 `customerApi.ts`만 부른다. 직원용 API는 약제 배합, 상담 메모, 다른 고객의 예약까지 돌려주기 때문이다.
+- 메뉴는 최대 2단계(그룹, 메뉴)다. `Menu`가 2단계까지만 그린다. 넘는 메뉴는 받을 때 버리고 콘솔에 에러를 남긴다. (`components/layout/menuStore.ts`)
+- PC와 모바일 모두 지금 메뉴의 화면 하나만 둔다. 다른 메뉴로 가면 이전 화면 상태(입력값 포함)는 남지 않는다. 홈의 상태는 남는다.
+  - 화면이 어느 메뉴의 것인지는 `menuTabStore`의 지금 탭(`activeTabId`)으로 안다. 탭 id는 메뉴 id와 같다.
+  - 새로고침해도 지금 화면의 주소와 `state`가 남는다. 입력 중이던 값은 남지 않는다.
+  - 스크롤 위치는 화면 틀이 정한다. 화면은 스크롤 위치를 직접 다루지 않는다.
 - 화면을 옮기면 열린 레이어(알림·확인창, 업무 팝업)를 모두 닫는다.
 - 업무 화면은 전체를 `Page`(`components/layout/Page.tsx`)로 감싼다. `Page`가 머리말(`PageHeader`)을 그리고, 내용 사이 간격과 아래 버튼 줄을 정한다. 화면은 영역 사이 간격이나 버튼 줄을 클래스로 만들지 않는다. 간격과 모양을 바꿀 때 `Page`만 고치게 하기 위해서다. 홈과 에러 화면에는 쓰지 않는다.
-  - 머리말의 제목과 설명은 메뉴 데이터에서 그린다. 설명은 제목 아래에 펼쳐 두지 않고, 제목 옆 도움말 아이콘을 누르면 툴팁으로 보여준다. 화면 위쪽을 내용에 쓰기 위해서다. 설명이 없는 화면은 아이콘도 없다.
+  - PC에서 두 열로 나누는 화면은 `PageColumns`로 나눈다. 넓은 열을 children, 좁은 열을 `side`로 넘긴다. 화면마다 열 너비와 간격이 달라지지 않게 하기 위해서다.
+  - 머리말의 제목과 설명은 메뉴 데이터에서 그린다. 고객 이름처럼 화면마다 달라지는 문구는 `subtitle`로 넘기면 제목 아래에 나온다. 설명은 제목 아래에 펼쳐 두지 않고, 제목 옆 도움말 아이콘을 누르면 툴팁으로 보여준다. 화면 위쪽을 내용에 쓰기 위해서다. 설명이 없는 화면은 아이콘도 없다.
   - 화면 전체에 대한 동작이나 다른 화면으로 가는 버튼(등록, 엑셀 다운로드)은 `buttons`, 입력한 값을 처리하는 버튼(취소, 저장)은 `footerButtons`로 넘긴다. 둘 다 `Grid`의 `buttons`와 같은 모양의 배열이다. `footerButtons`는 화면 아래에 고정된다. (모바일은 하단 탭바 위)
   - 화면 종류별 구성(목록, 입력)은 프론트 가이드의 화면 템플릿을 따른다. 새 화면은 그 예제를 복사해 대상만 바꾼다.
-  - `PageHeader`는 `Page`와 가이드 화면 틀(`GuidePage`) 안에서만 쓴다. 아직 `PageHeader`를 직접 쓰는 업무 화면(`system/user/`)은 나중에 `Page`로 바꾼다.
+  - `PageHeader`는 `Page` 안에서만 쓴다.
 - 코드에 메뉴 id를 적지 않는다. id는 DB가 만드는 값이라 로컬·개발·운영마다 다르다. 다른 메뉴로 갈 때도 URL로 이동한다.
 
 ### 화면 이동
 
-- 같은 메뉴든 다른 메뉴든 `navigate(url, { state })`로 이동한다. 화면 틀이 URL로 메뉴를 찾아 탭을 정한다.
+- 같은 메뉴든 다른 메뉴든 `navigate(url, { state })`로 이동한다. 화면 틀이 URL로 메뉴를 찾는다.
 - 다음 화면에 넘길 값은 `state`에 넣고, 받는 화면은 `useLocation().state`로 꺼낸다. 받는 값의 타입은 업무 타입 파일에 `화면 이름 + StateType`으로 둔다. (`UserDetailStateType`)
 - `state`에는 번호·문자열 같은 단순 값만 넣는다. 탭과 함께 sessionStorage에 저장되므로 함수, `Date` 객체 등은 새로고침 뒤 되살아나지 않는다.
 - 넘겨받을 값 없이 들어오면(주소 직접 입력, 북마크) `InvalidAccess`(`features/error/InvalidAccess.tsx`)를 그린다. 목록으로 보내지 않는다. 돌아갈 곳과 그 URL을 알 수 없기 때문이다.
@@ -681,7 +643,6 @@ export function findMenuByPath(menuList: MenuType[], path: string) {
 - 유틸·API·상수를 파일명으로 묶어 쓸지 (`menuUtil.findMenuByPath()`), 함수만 가져와 쓸지 (`findMenuByPath()`)
 - DB 컬럼 표준이 있는지. 있으면 줄임말 표를 거기에 맞춘다.
 - 용어집(회원을 `member`로 부를지 등)과 줄임말 표를 둘 곳. 백엔드와 같이 써야 해서 루트 지침이 후보다. 테이블명이 정해지면 용어를 그쪽에 맞춘다.
-- 업무 화면이 화면에 들어올 때 데이터를 조회하는 방식 (`useEffect`에서 `xxxApi.ts` 함수를 부르고 `useState`에 담는 방식이 후보). 첫 업무 화면을 만들 때 정한다.
 - 목록 조회조건을 어디에 저장할지 (URL 쿼리스트링 / history state / sessionStorage)
 - data router(`createBrowserRouter`)로 전환할지. 이탈 경고(`useBlocker`)와 스크롤 복원에 필요하다.
 - 등록 화면에서 입력 중 이탈할 때의 정책 (경고 / 임시 저장 복원)

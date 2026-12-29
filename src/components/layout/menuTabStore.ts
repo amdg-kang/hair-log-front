@@ -1,17 +1,17 @@
 /**
  * 열린 메뉴 탭의 상태와, 탭을 열고 닫는 함수를 제공한다.
  *
- * 탭은 메뉴 하나에 하나이고, 탭 id는 메뉴 id와 같다. 홈(대시보드)은 메뉴가 아니므로 `HOME_MENU_TAB_ID`를 쓴다.
+ * 탭은 메뉴 하나에 하나이고, 탭 id는 메뉴 id와 같다. 홈(오늘의 살롱)은 메뉴가 아니므로 `HOME_MENU_TAB_ID`를 쓴다.
  * 탭 목록(탭 id, 주소, 넘겨받은 값)은 sessionStorage에 저장해 새로고침해도 되살린다.
  * 주소를 직접 입력하거나 링크로 들어오면(새로고침이 아니면) 저장된 탭을 버린다.
  */
 import { create } from "zustand";
 
-/** 홈(대시보드) 탭의 id. 홈은 메뉴 데이터에 없으므로 메뉴 id 대신 이 값을 씀 */
+/** 홈(오늘의 살롱) 탭의 id. 홈은 메뉴 데이터에 없으므로 메뉴 id 대신 이 값을 씀 */
 export const HOME_MENU_TAB_ID = "home";
 
-/** 홈(대시보드) 탭의 이름 */
-export const HOME_MENU_TAB_TITLE = "대시보드";
+/** 홈(오늘의 살롱) 탭의 이름. 메뉴에도 이 이름으로 보임 */
+export const HOME_MENU_TAB_TITLE = "오늘의 살롱";
 
 /** 탭 목록을 저장하는 sessionStorage 키 */
 const TAB_LIST_KEY = "aws.tabList";
@@ -136,17 +136,16 @@ export function selectMenuTab(tabId: string) {
 
 /**
  * 주소가 바뀌었을 때 그 주소를 가진 탭을 지금 탭으로 연다. 없으면 새로 만든다.
+ * 탭을 보여주는 줄이 없으므로 지금 탭과 홈 탭만 남긴다.
  *
  * @param tabId 열 탭의 id. 메뉴에 없는 주소(404)면 `null`
  * @param path 바뀐 주소
  * @param state 넘겨받은 값
- * @param isMobile 모바일 화면 여부. 모바일은 지금 탭과 홈 탭만 남김
  */
 export function openMenuTab(
   tabId: string | null,
   path: string,
   state: unknown,
-  isMobile: boolean,
 ) {
   // 메뉴에 없는 주소. 어느 탭도 아닌 화면(404)을 보여 줌
   if (tabId === null) {
@@ -164,12 +163,10 @@ export function openMenuTab(
       )
     : [...tabList, buildTab(tabId, path, state)];
 
-  // 모바일은 탭이 없으므로 지금 화면 하나만 남김. 홈 탭은 항상 둠
-  const visibleTabList = isMobile
-    ? nextTabList.filter(
-        (tab) => tab.tabId === tabId || tab.tabId === HOME_MENU_TAB_ID,
-      )
-    : nextTabList;
+  // 화면에 탭 줄이 없어 닫을 수 없으므로 지금 화면 하나만 남김. 홈 탭은 항상 둠
+  const visibleTabList = nextTabList.filter(
+    (tab) => tab.tabId === tabId || tab.tabId === HOME_MENU_TAB_ID,
+  );
 
   useMenuTabStore.setState({
     tabList: visibleTabList,

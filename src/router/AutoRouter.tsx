@@ -6,16 +6,24 @@
  */
 import { lazy, Suspense, useEffect } from "react";
 import type { ComponentType, LazyExoticComponent } from "react";
-import { Route, Routes } from "react-router";
+import { Navigate, Route, Routes, useLocation } from "react-router";
 import type { Location } from "react-router";
 import { Layout } from "@/components/layout/Layout";
 import { IS_PROD } from "@/constants/env";
 import ComponentNotFound from "@/features/error/ComponentNotFound";
 import NotFound from "@/features/error/NotFound";
 import Home from "@/features/home/Home";
+import type { CustomerHairLogStateType } from "@/features/customer/customerType";
 import type { MenuType, ScreenType } from "@/features/system/menu/menuType";
 import { ROUTES } from "@/router/routes";
-import { loadMenuList, useMenuStore } from "@/components/layout/menuStore";
+import {
+  canUseHome,
+  findFirstScreen,
+  loadMenuList,
+  useMenuStore,
+} from "@/components/layout/menuStore";
+import { useRoleStore } from "@/components/layout/roleStore";
+import { CUSTOMER_RESERVATION_NO } from "@/temp/data/role";
 
 /** 화면 파일을 불러온 결과. 화면 파일은 화면 컴포넌트를 `export default`함 */
 type ScreenModuleType = {
@@ -27,12 +35,13 @@ type ScreenModuleType = {
  * 업무 폴더 아래의 모든 `.tsx` 파일을 불러오는 함수 모음.
  *
  * 키는 파일 경로(`/src/features/system/user/UserList.tsx`), 값은 그 파일을 불러오는 함수.
- * 홈과 에러 화면은 위에서 직접 가져오므로 뺌
+ * 홈과 에러 화면은 위에서, 고객 화면은 `App`에서 직접 가져오므로 뺌
  */
 const SCREEN_FILE_MAP = import.meta.glob<ScreenModuleType>([
   "/src/features/**/*.tsx",
   "!/src/features/home/**",
   "!/src/features/error/**",
+  "!/src/features/customer/**",
 ]);
 
 /**
@@ -200,6 +209,8 @@ function ScreenRoute({ screen }: ScreenRouteProps) {
  * 화면은 화면 틀(`Layout`) 안에서 탭마다 그 탭의 주소로 그린다.
  */
 export function AutoRouter() {
+  const { pathname, key } = useLocation();
+  const roleCd = useRoleStore((state) => state.roleCd);
   const menuList = useMenuStore((state) => state.menuList);
   const isLoaded = useMenuStore((state) => state.isLoaded);
 
@@ -219,8 +230,28 @@ export function AutoRouter() {
     warnMissingScreenFile(buildRouteScreenList(menuList));
   }, [menuList, isLoaded]);
 
+  // Navigate는 처음 그릴 때만 이동하므로, 같은 주소로 다시 와도 이동하도록 이동마다 바뀌는 key를 줌
+  // 고객은 직원 화면을 볼 수 없으므로 어느 주소로 오든 자기 헤어 기록으로 보냄
+  if (roleCd === "CUSTOMER") {
+    const state: CustomerHairLogStateType = {
+      reservationNo: CUSTOMER_RESERVATION_NO,
+    };
+
+    return (
+      <Navigate key={key} to={ROUTES.CUSTOMER_HAIR_LOG} state={state} replace />
+    );
+  }
+
   // 메뉴가 오기 전에 라우트를 만들면 업무 화면 주소가 모두 404로 잠깐 보이므로, 오기 전에는 그리지 않음
   if (!isLoaded) return null;
+
+  const hasHome = canUseHome(menuList);
+  const firstScreen = findFirstScreen(menuList);
+
+  // 홈이 없는 본사 관리자는 홈 대신 맨 앞 메뉴의 화면을 봄
+  if (!hasHome && firstScreen && pathname === ROUTES.HOME) {
+    return <Navigate key={key} to={firstScreen.url} replace />;
+  }
 
   // 조회에 실패했으면 메뉴가 비어 있음. 업무 화면 없이 홈과 404만 연결
   const screenList = buildRouteScreenList(menuList);
@@ -234,7 +265,9 @@ export function AutoRouter() {
   function renderScreen(location: Location) {
     return (
       <Routes location={location}>
-        <Route path={ROUTES.HOME} element={<Home />} />
+        {/* 화면 틀은 홈 탭을 늘 숨겨 두고 그리므로, 홈이 없는 사용자에게는 빈 화면을 연결함 */}
+        <Route path={ROUTES.HOME} element={hasHome ? <Home /> : null} />
+
         {screenList.map((screen) => (
           <Route
             key={screen.url}

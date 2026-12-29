@@ -31,34 +31,36 @@ React + Vite + TypeScript 프로젝트입니다.
 
 ## 이 파일은 어디에 두나
 
-| 만들려는 것                             | 위치                                                           |
-| --------------------------------------- | -------------------------------------------------------------- |
-| 업무의 화면, 컴포넌트, 팝업, API, 타입  | 업무 폴더 `src/features/<그룹>/<업무>/`                        |
-| 메뉴에 없는 화면 (홈, 404)              | `src/features/<이름>/` (`home/Home.tsx`, `error/NotFound.tsx`) |
-| 프론트 가이드 화면                      | `src/features/guide/`                                          |
-| 업무와 상관없는 공통 화면 부품          | `src/components/common/`                                       |
-| 폼 입력 (Input, Select, Checkbox 등)    | `src/components/common/form/`                                  |
-| 날짜 입력 (DatePicker, DateRangePicker) | `src/components/common/calendar/`                              |
-| 화면 틀, 내비게이션                     | `src/components/layout/`                                       |
-| API 공통 설정                           | `src/api/` (`axios.ts`)                                        |
-| 여러 곳이 공유하는 상태 (Zustand store) | 그 상태를 가진 기능의 폴더                                     |
-| 업무가 아닌 공통 타입                   | `src/types/`                                                   |
-| 여러 곳에서 쓰는 훅, 함수               | `src/hooks/`, `src/utils/`                                     |
-| 자동 라우터, 고정 화면의 경로           | `src/router/`                                                  |
-| 상수                                    | `src/constants/`                                               |
-| 전역 CSS, 디자인 토큰                   | `src/styles/`                                                  |
-| 이미지, 폰트                            | `src/assets/`                                                  |
+| 만들려는 것                             | 위치                                                                                           |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| 업무의 화면, 컴포넌트, 팝업, API, 타입  | 업무 폴더 `src/features/<그룹>/<업무>/`                                                        |
+| 메뉴에 없는 화면 (홈, 고객 화면, 404)   | `src/features/<이름>/` (`home/Home.tsx`, `customer/CustomerHairLog.tsx`, `error/NotFound.tsx`) |
+| 앱에서 뺀 소스                          | `backup/`                                                                                      |
+| 업무와 상관없는 공통 화면 부품          | `src/components/common/`                                                                       |
+| 폼 입력 (Input, Select, Checkbox 등)    | `src/components/common/form/`                                                                  |
+| 날짜 입력 (DatePicker, DateRangePicker) | `src/components/common/calendar/`                                                              |
+| 화면 틀, 내비게이션                     | `src/components/layout/`                                                                       |
+| API 공통 설정                           | `src/api/` (`axios.ts`)                                                                        |
+| 여러 곳이 공유하는 상태 (Zustand store) | 그 상태를 가진 기능의 폴더                                                                     |
+| 업무가 아닌 공통 타입                   | `src/types/`                                                                                   |
+| 여러 곳에서 쓰는 훅, 함수               | `src/hooks/`, `src/utils/`                                                                     |
+| 자동 라우터, 고정 화면의 경로           | `src/router/`                                                                                  |
+| 상수                                    | `src/constants/`                                                                               |
+| 전역 CSS, 디자인 토큰                   | `src/styles/`                                                                                  |
+| 이미지, 폰트                            | `src/assets/`                                                                                  |
 
 판단 기준은 아래와 같습니다. 자세한 규칙은 [CLAUDE.md](CLAUDE.md)의 "폴더 규칙"에 있습니다.
 
 - **업무 하나의 파일은 모두 그 업무 폴더에 둡니다.** 폴더 구조는 URL과 같습니다. (`/system/user/list` → `src/features/system/user/`) 업무 폴더 안에 하위 폴더를 두지 않습니다.
 
-  | 파일                                        | 담는 것                                       | 업무당 개수 |
-  | ------------------------------------------- | --------------------------------------------- | ----------- |
-  | `UserList.tsx`, `UserDetail.tsx`            | 화면 (URL 하나 = 파일 하나). `export default` | 화면 수만큼 |
-  | `UserSearchForm.tsx`, `UserSelectPopup.tsx` | 이 업무의 컴포넌트, 팝업                      | 필요한 만큼 |
-  | `userApi.ts`                                | API 함수                                      | 1개         |
-  | `userType.ts`                               | API 요청·응답 타입, 화면끼리 공유하는 타입    | 1개         |
+  | 파일                                        | 담는 것                                                  | 업무당 개수   |
+  | ------------------------------------------- | -------------------------------------------------------- | ------------- |
+  | `UserList.tsx`, `UserDetail.tsx`            | 화면 (URL 하나 = 파일 하나). `export default`            | 화면 수만큼   |
+  | `UserSearchForm.tsx`, `UserSelectPopup.tsx` | 이 업무의 컴포넌트, 팝업                                 | 필요한 만큼   |
+  | `userApi.ts`                                | API 함수                                                 | 1개           |
+  | `userType.ts`                               | API 요청·응답 타입, 화면끼리 공유하는 타입               | 1개           |
+  | `userUtil.ts`                               | 이 업무의 계산 함수, 코드별 이름과 선택지                | 필요할 때 1개 |
+  | `useUserForm.ts`                            | 이 업무의 여러 화면이 함께 쓰는 훅 (`useConsultForm.ts`) | 필요할 때 1개 |
 
 - **파일명 앞에 업무 이름을 붙입니다.** (`List.tsx` ✕ → `UserList.tsx` ○)
 - **다른 업무의 컴포넌트, 팝업, API, 타입은 그대로 가져다 씁니다.** 공통 폴더로 옮기지 않습니다. 다른 업무의 화면은 import하지 않고 URL로 이동합니다.
@@ -70,8 +72,9 @@ React + Vite + TypeScript 프로젝트입니다.
 - **묶음 파일(`index.ts`)은 만들지 않습니다.**
 - **함께 써야 의미가 있는 컴포넌트는 한 파일에 둡니다.** (`Button`과 `ButtonGroup`) 파일명은 기본이 되는 컴포넌트의 이름입니다.
 - **`src/utils/`에는 화면을 만들 때 가져다 쓰는 함수만 둡니다.** 공통 화면(화면 틀, 라우터 등) 안에서만 쓰는 함수는 그것을 쓰는 파일 옆에 둡니다.
-- **백엔드가 생기기 전의 임시 데이터는 `src/temp/data/`에 둡니다.** 백엔드가 연결되면 지웁니다.
-- **프론트 가이드(메뉴 "프론트 가이드")는 `src/features/guide/`에 있습니다.** 공통 컴포넌트나 유틸(`src/utils/`)을 고치면 그 가이드 화면도 함께 고칩니다. 예제는 업무 폴더의 `example/<화면>/` 하위 폴더에 둡니다. (예: `example/form/`, 하위 폴더를 두지 않는 규칙의 예외) 예제 파일에서 화면에 보여줄 부분만 `// @guide-start` ~ `// @guide-end`로 감쌉니다. 가이드 화면 파일은 예제를 import하지 않고 `<GuideExample file="ButtonSizeExample">`처럼 파일 이름만 적습니다. 화면의 내용은 변수에 모으지 않고 가이드 컴포넌트의 children으로 화면 순서대로 씁니다. 공통 컴포넌트·유틸 화면은 `<GuideComponentPage path="components/common/Button">`처럼 경로만 적으면 import 줄을 만들어 줍니다. 가이드를 고치면 화면을 열어 빨간 표시(잘못 놓은 가이드 컴포넌트, 없는 예제 등)가 없는지 확인합니다. 운영 DB에는 가이드 메뉴를 넣지 않습니다. 가이드 화면을 만드는 순서는 프론트 가이드의 가이드 작성법 화면에, 가이드 컴포넌트의 props와 예제는 가이드 컴포넌트 화면에 있습니다.
+- **백엔드가 생기기 전의 임시 데이터는 `src/temp/data/`에 둡니다.** 화면은 이 데이터를 직접 가져오지 않습니다. `xxxApi.ts`가 `toTempResponse()`(`src/temp/tempUtil.ts`)로 감싸 돌려줍니다. 백엔드가 연결되면 지웁니다.
+- **앱에서 뺀 소스(프론트 가이드 등)는 `backup/`에 있습니다.** 빌드와 검사에 포함되지 않고, `src/`에서 import하지 않습니다. 공통 컴포넌트 예제는 `backup/src/features/guide/front/component/`에서 볼 수 있습니다.
+- **이미 있는 공통 컴포넌트의 사용법(이름, 경로, props, 기본값, 동작)은 바꾸지 않습니다.** 디자인은 `theme.css`의 토큰과 컴포넌트 안쪽 스타일로 맞춥니다.
 
 ## 새 화면 추가하기
 
@@ -80,6 +83,7 @@ React + Vite + TypeScript 프로젝트입니다.
 1. 메뉴 데이터에 메뉴와 화면을 넣습니다. 지금은 백엔드가 없어서 `src/temp/data/menu.ts`에 넣습니다.
    - 화면의 `url`은 `/<그룹>/<업무>/<화면>`입니다. 소문자, 단수형이고 여러 단어는 kebab-case로 잇습니다. (`/system/code-group/list`)
    - 메뉴의 화면 중 메뉴를 눌렀을 때 열 화면 하나에 `primary: "Y"`를 줍니다.
+   - 메뉴를 볼 역할(본사 관리자, 원장, 디자이너)의 URL 앞부분이 `src/temp/data/role.ts`에 없으면 넣습니다. 역할이 볼 수 없는 메뉴의 주소는 404가 됩니다. 로그인이 생기기 전까지는 화면 맨 아래의 버튼으로 역할을 바꿔 확인합니다. (기본은 원장)
 2. URL에 맞는 위치에 화면 파일을 만듭니다. 파일명은 URL의 끝 두 구간(업무, 화면)을 PascalCase로 붙인 것입니다.
 
    | URL                         | 파일                                                 |
@@ -226,7 +230,7 @@ function handleSave() {
 
 ## 조회 조건
 
-목록의 조회 조건은 `SearchPanel`로 그립니다. 예시는 앱의 프론트 가이드 > 공통 컴포넌트 > 조회 조건 화면에 있습니다.
+목록의 조회 조건은 `SearchPanel`로 그립니다. 예시는 `backup/src/features/guide/front/component/example/search-panel/`에 있습니다.
 
 - 기본 조건은 `SearchBasic`, 상세 조건은 `SearchDetail`에 둡니다. 줄은 조건이 하나여도 `SearchRow`로 나눕니다. 조건마다 1칸(기간은 2칸)이며, 넓게 둘 조건에 `full`을 주면 뒤 조건의 칸을 남기고 남은 칸을 채웁니다. 칸 수는 폼처럼 `SearchPanel`의 `cols`(PC 1~5, 기본 4)와 `colsMO`(모바일 1~2, 기본 1)로 정하고, 한 줄만 다르게 나눌 때 그 줄(`SearchRow`)에 줍니다.
 - PC는 기본 조건 첫 줄의 마지막 칸에 상세 조건·초기화·조회 버튼이 놓이므로, 첫 줄에는 조건을 3개(칸 수 − 1)까지 둡니다.
@@ -274,25 +278,25 @@ import {
 
 파일명만 보고 종류를 알 수 있게 접미어를 붙입니다. 컴포넌트 파일(`.tsx`)은 PascalCase, 그 밖의 파일(`.ts`)은 camelCase입니다.
 
-| 종류                | 규칙           | 설명                                          | 예                                                       |
-| ------------------- | -------------- | --------------------------------------------- | -------------------------------------------------------- |
-| 화면                | 없음           | 업무 이름 + 화면 이름                         | `UserList.tsx`, `UserDetail.tsx`, `UserEdit.tsx`         |
-| 버튼                | 없음           |                                               | `Button.tsx`                                             |
-| 입력 요소           | 없음           |                                               | `Input.tsx`, `Select.tsx`, `Checkbox.tsx`, `Switch.tsx`  |
-| 창                  | 없음           |                                               | `Confirm.tsx`, `Alert.tsx`                               |
-| 화면 틀, 내비게이션 | 없음           | 부품 이름 그대로. `components/layout/`의 파일 | `Layout.tsx`, `Header.tsx`, `MenuTreePC.tsx`, `Page.tsx` |
-| 그 밖의 공통 UI     | 그 부품의 종류 |                                               | `SplitView.tsx`, `SaveBar.tsx`, `StatusBadge.tsx`        |
-| 유틸                | 접미어 `Util`  |                                               | `menuUtil.ts`, `dateUtil.ts`                             |
-| API                 | 접미어 `Api`   |                                               | `userApi.ts`, `menuApi.ts`                               |
-| 타입                | 접미어 `Type`  |                                               | `userType.ts`, `pagingType.ts`                           |
-| 팝업                | 접미어 `Popup` |                                               | `UserSelectPopup.tsx`                                    |
-| 스토어              | 접미어 `Store` |                                               | `layoutStore.ts`, `menuTabStore.ts`                      |
-| 훅                  | 접두어 `use`   |                                               | `useCurrentMenu.ts`                                      |
+| 종류                | 규칙           | 설명                                          | 예                                                      |
+| ------------------- | -------------- | --------------------------------------------- | ------------------------------------------------------- |
+| 화면                | 없음           | 업무 이름 + 화면 이름                         | `UserList.tsx`, `UserDetail.tsx`, `UserEdit.tsx`        |
+| 버튼                | 없음           |                                               | `Button.tsx`                                            |
+| 입력 요소           | 없음           |                                               | `Input.tsx`, `Select.tsx`, `Checkbox.tsx`, `Switch.tsx` |
+| 창                  | 없음           |                                               | `Confirm.tsx`, `Alert.tsx`                              |
+| 화면 틀, 내비게이션 | 없음           | 부품 이름 그대로. `components/layout/`의 파일 | `Layout.tsx`, `Header.tsx`, `Menu.tsx`, `Page.tsx`      |
+| 그 밖의 공통 UI     | 그 부품의 종류 |                                               | `SplitView.tsx`, `SaveBar.tsx`, `StatusBadge.tsx`       |
+| 유틸                | 접미어 `Util`  |                                               | `menuUtil.ts`, `dateUtil.ts`                            |
+| API                 | 접미어 `Api`   |                                               | `userApi.ts`, `menuApi.ts`                              |
+| 타입                | 접미어 `Type`  |                                               | `userType.ts`, `pagingType.ts`                          |
+| 팝업                | 접미어 `Popup` |                                               | `UserSelectPopup.tsx`                                   |
+| 스토어              | 접미어 `Store` |                                               | `layoutStore.ts`, `menuTabStore.ts`                     |
+| 훅                  | 접두어 `use`   |                                               | `useCurrentMenu.ts`                                     |
 
 - 파일명의 대상은 단수형으로 씁니다. (`userApi.ts`) URL도 단수형입니다.
 - 상수 파일에는 접미어를 붙이지 않습니다. (`routes.ts`, `env.ts`)
 - 일반 폴더는 소문자 kebab-case, 컴포넌트 폴더는 컴포넌트와 같은 이름입니다.
-- PC 전용, 모바일 전용으로 나눈 컴포넌트는 이름 끝에 `PC` / `MO`를 붙입니다. (`LeftPC.tsx`, `MenuMO.tsx`) 반응형으로 한 파일이면 붙이지 않습니다.
+- PC 전용, 모바일 전용으로 나눈 컴포넌트는 이름 끝에 `PC` / `MO`를 붙입니다. (`LeftPC.tsx`, `LeftMO.tsx`) 반응형으로 한 파일이면 붙이지 않습니다. (`Menu.tsx`) 먼저 `lg:` 클래스로 한 파일에 만들고, 구조가 달라 한 파일로 만들기 어려울 때만 나눕니다.
 - 아이콘만 있는 버튼은 따로 만들지 않고 `Button`의 옵션으로 넣습니다.
 
 ### 함수명
@@ -309,6 +313,8 @@ import {
 | 추가      | `add`      | `create`, `insert`, `regist`, `register`는 쓰지 않음                    | `addUser`, `addCodeRow`, `addTab` |
 | 수정      | `update`   |                                                                         | `updateMenu`                      |
 | 삭제      | `delete`   | `remove`는 쓰지 않음                                                    | `deleteCode`, `deleteLayer`       |
+| 취소      | `cancel`   | 기록은 남기고 상태만 취소로 바꿈. 지우면 `delete`                       | `cancelReservation`               |
+| 완료      | `complete` | 진행 중인 일을 끝냄                                                     | `completeTimer`                   |
 | 저장      | `save`     | 추가·수정·삭제를 구분하지 않고 저장                                     | `saveMenu`, `savePermissionList`  |
 | 찾기      | `find`     | 목록에서 하나를 찾음                                                    | `findMenuByPath`                  |
 | 걸러내기  | `filter`   |                                                                         | `filterVisibleMenuList`           |
@@ -331,6 +337,9 @@ import {
 | 초기화    | `reset`    |                                                                         | `resetFilter`                     |
 | 복원      | `restore`  |                                                                         | `restoreFocus`                    |
 | 재시작    | `restart`  |                                                                         | `restartTargetScrollTimer`        |
+| 재시도    | `retry`    | 실패한 일을 다시 함                                                     | `retryFranchiseSync`              |
+| 연결      | `connect`  |                                                                         | `connectFranchiseStore`           |
+| 중지      | `stop`     | 반복 실행을 멈춤                                                        | `stopTimerList`                   |
 | 다운로드  | `download` |                                                                         | `downloadUserExcel`               |
 | 업로드    | `upload`   |                                                                         | `uploadUserExcel`                 |
 | 스크롤    | `scroll`   |                                                                         | `scrollToTarget`                  |
@@ -362,8 +371,12 @@ import {
 | 여부        | `yn`          | `useYn`                        |
 | 개수        | `cnt`         | `userCnt`, `totalCnt`          |
 | 순서        | `seq`         | `sortSeq`                      |
+| 시각        | `tm`          | `startTm`                      |
+| 초          | `sec`         | `remainSec`                    |
+| 분          | `min`         | `takeMin`                      |
+| 금액        | `amt`         | `monthSalesAmt`                |
 | 등록 / 수정 | `reg` / `mod` | `regDtm`, `modDtm`             |
-| PC / 모바일 | `PC` / `MO`   | `LeftPC`, `MenuMO`             |
+| PC / 모바일 | `PC` / `MO`   | `LeftPC`, `LeftMO`             |
 
 예외로 `today`, `birthday`는 그대로 씁니다. 공통 응답의 페이징 전체 건수는 백엔드와 정한 이름인 `total`로 씁니다.
 
@@ -422,6 +435,7 @@ import 경로, 함수 형태, 중첩 삼항, `export default`, axios·`fetch` �
 
 - Tailwind 클래스로 씁니다. CSS 모듈(`*.module.css`)은 쓰지 않습니다.
 - 색은 `src/styles/theme.css`의 토큰으로 씁니다. (`bg-primary`) `bg-[#2563eb]`처럼 값을 직접 쓰지 않고, 필요한 색이 없으면 토큰을 추가합니다.
+- 공통 컴포넌트의 기본 색과 선택된 상태의 색은 기본 강조색(`primary`, 버건디)입니다. 회색이나 다른 색은 뜻이 있을 때(위험, 성공, 누를 수 없음 등)만 씁니다.
 - 간격, 둥근 모서리, 글자 크기는 Tailwind 기본값을 씁니다. (`p-4` = 16px)
 - 공통 컴포넌트에 넘기는 `className`은 배치(바깥 여백, 너비, 정렬)에만 씁니다. 크기와 색은 props(`variant`, `size`)로 고릅니다.
 - 공통 컴포넌트의 크기는 `size`(`xs` / `sm` / `md` / `lg` / `xl`)로 고르고, 단계에 없는 크기만 `width`로 지정합니다.
@@ -448,7 +462,7 @@ import 경로, 함수 형태, 중첩 삼항, `export default`, axios·`fetch` �
 import { ROUTES } from "@/router/routes";
 
 /** 메뉴 트리의 최대 깊이 */
-const MAX_MENU_DEPTH = 5;
+const MAX_MENU_DEPTH = 2;
 
 /**
  * 메뉴 경로로 메뉴를 찾는다.
@@ -484,8 +498,9 @@ export function findMenuByPath(menuList: MenuType[], path: string) {
 ## 상태 관리
 
 - 화면에서만 쓰는 값(그 화면이 조회한 서버 데이터 포함)은 `useState`를 씁니다. 여러 화면이 공유해야 할 때만 Zustand store를 만듭니다.
+- 화면은 `useEffect`에서 `xxxApi.ts`의 함수를 불러 `useState`에 담습니다. 백엔드가 생기기 전까지의 임시 결정입니다.
 - 서버 상태 라이브러리(TanStack Query 등)는 쓰지 않습니다. 캐시가 없으므로 화면은 필요할 때마다 서버에서 새로 받습니다.
-- 앱을 쓰는 동안 거의 바뀌지 않는 서버 데이터(지금은 메뉴)만 store에 받아 둡니다. 그 밖의 서버 데이터를 store에 넣으려면 먼저 상의합니다.
+- 앱을 쓰는 동안 거의 바뀌지 않는 서버 데이터(지금은 메뉴)와, 화면을 옮겨도 시간이 가야 하는 시술 타이머(`timerStore`)만 store에 받아 둡니다. 그 밖의 서버 데이터를 store에 넣으려면 먼저 상의합니다.
 
 ## API 호출
 

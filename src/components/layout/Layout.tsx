@@ -1,31 +1,20 @@
 /**
  * 모든 화면이 공유하는 화면 틀 컴포넌트를 정의한다.
  *
- * PC는 왼쪽 메뉴 | 상단 막대·열린 메뉴 탭·화면, 모바일은 상단 막대·화면·맨 위로 버튼·하단 탭바로 배치한다.
- * 탭마다 화면을 따로 그려 두고 지금 탭만 보여준다. 숨긴 탭의 화면은 상태(입력값 포함)가 그대로 남는다.
+ * PC는 왼쪽 메뉴 | 상단 막대·화면, 모바일은 상단 막대·화면·맨 위로 버튼·하단 탭바로 배치한다.
+ * 홈과 지금 메뉴의 화면만 그려 둔다. 다른 메뉴로 가면 이전 메뉴의 화면 상태(입력값 포함)는 남지 않는다.
  */
-import {
-  useEffect,
-  useEffectEvent,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { parsePath, useLocation, useNavigate } from "react-router";
 import type { Location } from "react-router";
-import { BottomMO } from "@/components/layout/BottomMO";
 import { Header } from "@/components/layout/Header";
-import { LeftPC } from "@/components/layout/LeftPC";
-import { MenuMO } from "@/components/layout/MenuMO";
-import { MenuSearch } from "@/components/layout/MenuSearch";
-import { MenuTabPC } from "@/components/layout/MenuTabPC";
-import { ScrollTopMO } from "@/components/layout/ScrollTopMO";
+import { Menu } from "@/components/layout/Menu";
+import { MenuLink } from "@/components/layout/MenuLink";
+import { ScrollTop } from "@/components/layout/ScrollTop";
 import type { MenuType } from "@/features/system/menu/menuType";
 import { ROUTES } from "@/router/routes";
 import { closeAllLayer } from "@/components/common/layerModal/layerModalStore";
-import { closeMenuMO, closeMenuSearch } from "@/components/layout/layoutStore";
-import { useDevice } from "@/hooks/useDevice";
 import {
   findMenu,
   findMenuScreen,
@@ -145,14 +134,6 @@ export function Layout({ renderScreen }: LayoutProps) {
   const activeTabId = useMenuTabStore((state) => state.activeTabId);
 
   const lastScrollYRef = useRef(0);
-  const { isMobile } = useDevice();
-
-  // 주소가 바뀐 그 순간의 화면 모드로 탭을 엶. 화면 모드가 바뀔 때마다 탭 정리가 다시 돌지 않도록 effect의 의존성에 넣지 않고 Effect Event로 읽음
-  const openCurrentMenuTab = useEffectEvent(
-    (tabId: string | null, path: string, state: unknown) => {
-      openMenuTab(tabId, path, state, isMobile);
-    },
-  );
 
   useEffect(() => {
     // 스크롤 위치는 화면 틀이 탭마다 정하므로 브라우저가 되돌리지 않게 함
@@ -170,7 +151,7 @@ export function Layout({ renderScreen }: LayoutProps) {
     return () => window.removeEventListener("scroll", handleScrollWindow);
   }, []);
 
-  // 주소가 바뀌면 그 주소의 탭을 열고, 이전 화면에 떠 있던 창과 메뉴를 닫음. 화면을 그리기 전에 처리해 깜빡임이 없게 함
+  // 주소가 바뀌면 그 주소의 탭을 열고, 이전 화면에 떠 있던 창을 닫음. 화면을 그리기 전에 처리해 깜빡임이 없게 함
   useLayoutEffect(() => {
     const { menuList: currentMenuList } = useMenuStore.getState();
     const { activeTabId: leavingTabId } = useMenuTabStore.getState();
@@ -183,10 +164,8 @@ export function Layout({ renderScreen }: LayoutProps) {
       setMenuTabScrollY(leavingTabId, lastScrollYRef.current);
     }
 
-    openCurrentMenuTab(tabId, path, location.state ?? null);
+    openMenuTab(tabId, path, location.state ?? null);
     closeAllLayer();
-    closeMenuMO();
-    closeMenuSearch();
 
     // 다른 탭으로 옮겼으면 그 탭에서 보던 위치로, 같은 탭 안의 화면 이동이면 맨 위로. 메뉴를 누른 탭은 위치가 지워져 맨 위로 감
     const tab = useMenuTabStore
@@ -228,14 +207,13 @@ export function Layout({ renderScreen }: LayoutProps) {
   }
 
   return (
-    <div className="min-h-dvh lg:flex">
-      <LeftPC onClickMenu={handleClickMenu} />
+    <div className="min-h-dvh pb-role lg:flex">
+      <Menu onClickMenu={handleClickMenu} />
 
-      <div className="mx-auto flex w-full max-w-380 min-w-0 flex-col px-4 pb-28 lg:px-7 lg:pb-12">
+      <div className="flex min-w-0 flex-1 flex-col">
         <Header />
-        <MenuTabPC />
 
-        <main className="flex-1">
+        <main className="mx-auto w-full max-w-380 flex-1 px-4 pt-4.5 pb-26 lg:px-10 lg:pt-7 lg:pb-12">
           {/* 탭마다 화면을 그려 두고 지금 탭만 보여줌. 메뉴를 다시 누르면 version이 바뀌어 처음부터 다시 그림 */}
           {tabList.map((tab) => {
             const isActive = tab.tabId === activeTabId;
@@ -254,13 +232,12 @@ export function Layout({ renderScreen }: LayoutProps) {
 
           {/* 메뉴에 없는 주소(404)는 탭을 만들지 않고 따로 그림 */}
           {activeTabId === null && renderScreen(location)}
+
+          <MenuLink onClickMenu={handleClickMenu} />
         </main>
       </div>
 
-      <ScrollTopMO />
-      <BottomMO />
-      <MenuMO onClickMenu={handleClickMenu} />
-      <MenuSearch onClickMenu={handleClickMenu} />
+      <ScrollTop />
     </div>
   );
 }

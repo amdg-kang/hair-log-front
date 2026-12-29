@@ -18,7 +18,7 @@ import { formatNumber } from "@/utils/formatUtil";
  */
 export type TabGroupVariantType = "line" | "seg" | "chip" | "box";
 
-/** 탭 크기(높이). `xs` 28px, `sm` 32px, `md` 38px, `lg` 44px, `xl` 52px */
+/** 탭 크기(높이). `xs` 28px, `sm` 32px, `md` 38px, `lg` 46px, `xl` 52px */
 export type TabSizeType = "xs" | "sm" | "md" | "lg" | "xl";
 
 /** `TabGroup`의 props */
@@ -106,7 +106,7 @@ const SIZE_CLASS: Record<TabSizeType, string> = {
   xs: "h-7 px-2 text-control-xs",
   sm: "h-8 px-2.75 text-control-sm",
   md: "h-9.5 px-3.5 text-control",
-  lg: "h-11 px-4 text-control",
+  lg: "h-11.5 px-4 text-control",
   xl: "h-13 px-5 text-control-xl",
 };
 
@@ -121,8 +121,8 @@ const SHAPE_CLASS: Record<TabGroupVariantType, string> = {
 /** 모양별 선택된 탭 버튼의 색 */
 const SELECTED_CLASS: Record<TabGroupVariantType, string> = {
   line: "border-primary text-primary",
-  seg: "bg-surface text-text shadow-surface",
-  chip: "border-text bg-text text-white",
+  seg: "bg-primary text-white shadow-primary",
+  chip: "border-primary bg-primary text-white",
   box: "bg-primary text-white",
 };
 
@@ -299,9 +299,8 @@ export function TabGroup({
             const tabSize = tab.props.size ?? size;
             const tabWidth = tab.props.width ?? width;
 
-            // 선택된 칩·박스형 탭은 바탕이 짙어 건수를 흰색 계열로 둠
-            const hasDarkBg =
-              isSelected && (variant === "chip" || variant === "box");
+            // 밑줄형이 아닌 선택된 탭은 바탕이 짙어 건수를 흰색 계열로 둠
+            const hasDarkBg = isSelected && variant !== "line";
             const countClass = hasDarkBg ? "text-white/60" : "text-text-subtle";
 
             return (

@@ -5,7 +5,7 @@
  */
 import type { DateRangeValueType } from "@/components/common/calendar/calendarType";
 
-/** 폼 입력의 크기. `xs` 28px, `sm` 32px, `md` 38px, `lg` 44px, `xl` 52px (Button과 같음) */
+/** 폼 입력의 크기. `xs` 28px, `sm` 32px, `md` 38px, `lg` 46px, `xl` 52px (Button과 같음) */
 export type FormSizeType = "xs" | "sm" | "md" | "lg" | "xl";
 
 /** Select, Checkbox, Radio, Switch의 선택지 하나 */

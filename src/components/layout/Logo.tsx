@@ -1,8 +1,7 @@
 /**
  * 서비스 로고(로고 표시와 서비스 이름)를 정의한다.
- *
- * 로고와 서비스 이름은 정해질 때까지 `AWS admin`을 쓴다.
  */
+import logoMarkImage from "@/assets/logo-mark.png";
 
 /** `Logo`의 props */
 type LogoProps = {
@@ -15,15 +14,13 @@ type LogoProps = {
  */
 export function Logo({ markOnly }: LogoProps) {
   return (
-    <span className="flex items-center gap-2.5">
-      <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-primary font-extrabold text-white shadow-primary">
-        A
-      </span>
+    <span className="flex items-center gap-1.25 font-logo text-primary">
+      <img src={logoMarkImage} alt="" className="size-8.75 lg:size-10" />
 
-      {/* 좁은 자리(모바일 상단 등)에서는 로고 표시만 둠 */}
+      {/* 좁은 자리에서는 로고 표시만 둠 */}
       {!markOnly && (
-        <span className="text-base font-bold tracking-tight whitespace-nowrap">
-          AWS <span className="font-medium text-text-subtle">admin</span>
+        <span className="text-lg font-semibold tracking-wide whitespace-nowrap lg:text-xl">
+          HAIR LOG
         </span>
       )}
     </span>

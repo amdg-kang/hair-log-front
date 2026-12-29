@@ -2,7 +2,7 @@
  * 모바일 전체 메뉴를 정의한다.
  *
  * 왼쪽에서 열리는 서랍이다. 처음에는 1단계 그룹과 2단계 메뉴를 보여주고,
- * 하위 메뉴가 있는 메뉴를 누르면 한 단계씩 넘겨 들어간다. 대시보드는 메뉴가 아니므로 로고를 눌러 간다.
+ * 하위 메뉴가 있는 메뉴를 누르면 한 단계씩 넘겨 들어간다. 상단 막대의 프로필을 눌러 연다.
  */
 import { useState } from "react";
 import { Link } from "react-router";
@@ -18,6 +18,7 @@ import {
   useMenuStore,
 } from "@/components/layout/menuStore";
 import {
+  HOME_MENU_TAB_ID,
   HOME_MENU_TAB_TITLE,
   useMenuTabStore,
 } from "@/components/layout/menuTabStore";
@@ -153,6 +154,16 @@ function MenuMOPanel({ onClickMenu }: MenuMOProps) {
           ) : (
             // 처음 단계: 1단계 그룹 제목과 2단계 메뉴
             <>
+              {/* 홈은 메뉴 데이터에 없으므로 직접 둠. 이미 홈이면 주소가 바뀌지 않아도 닫히게 함 */}
+              <Link
+                to={ROUTES.HOME}
+                className={`${ITEM_CLASS} ${activeTabId === HOME_MENU_TAB_ID ? ACTIVE_CLASS : DEFAULT_CLASS}`}
+                onClick={closeMenuMO}
+              >
+                <Icon name="house" size="lg" />
+                {HOME_MENU_TAB_TITLE}
+              </Link>
+
               {menuList.map((menu) =>
                 // 하위 메뉴가 있는 1단계는 그룹 제목 아래에 2단계 메뉴를 둠
                 menu.children?.length ? (

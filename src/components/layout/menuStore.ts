@@ -8,8 +8,8 @@ import { create } from "zustand";
 import { getUserMenuList } from "@/features/system/menu/menuApi";
 import type { MenuType, ScreenType } from "@/features/system/menu/menuType";
 
-/** 메뉴 트리의 최대 깊이 */
-export const MAX_MENU_DEPTH = 5;
+/** 메뉴 트리의 최대 깊이. 1단계는 그룹, 2단계는 메뉴. 메뉴(`Menu`)가 2단계까지만 그림 */
+export const MAX_MENU_DEPTH = 2;
 
 /** URL로 찾은 화면과 그 화면이 속한 메뉴 */
 export type ScreenMenuType = {
@@ -116,6 +116,59 @@ export function findMenu(menuList: MenuType[], menuId: string) {
 }
 
 /**
+ * 지금 화면이 속한 1단계 그룹을 찾는다. 메뉴는 이 그룹의 메뉴만 보여준다.
+ *
+ * @param menuList 메뉴 트리
+ * @param activeTabId 지금 탭의 id
+ * @returns 1단계 그룹. 메뉴에 없는 화면(홈, 404)이면 첫 그룹
+ */
+export function findActiveGroup(
+  menuList: MenuType[],
+  activeTabId: string | null,
+): MenuType | undefined {
+  return findMenuChain(menuList, activeTabId ?? "")[0] ?? menuList[0];
+}
+
+/**
+ * 홈(오늘의 살롱)을 쓸 수 있는지 확인한다. 디자이너 메뉴가 없는 본사 관리자는 홈을 볼 수 없다.
+ *
+ * @param menuList 메뉴 트리
+ * @returns 쓸 수 있으면 `true`. 메뉴를 받지 못했을 때도 갈 곳이 있도록 `true`
+ */
+export function canUseHome(menuList: MenuType[]) {
+  return menuList.length === 0 || menuList.some((menu) => menu.homeYn === "Y");
+}
+
+/**
+ * 디자이너 메뉴 그룹인지 확인한다.
+ *
+ * @param group 1단계 그룹
+ * @returns 디자이너 메뉴면 `true`. 메뉴를 받지 못해 그룹이 없으면 홈만 두도록 `true`
+ */
+export function isDesignerMenu(group?: MenuType) {
+  return !group || group.homeYn === "Y";
+}
+
+/**
+ * 다른 그룹으로 가는 바로가기 메뉴를 찾는다. 디자이너 메뉴에서만 두고, 다른 그룹에서는 디자이너 화면으로 돌아가는 메뉴를 둔다.
+ *
+ * @param menuList 메뉴 트리
+ * @param activeGroup 지금 화면이 속한 1단계 그룹
+ * @returns 다른 그룹의 첫 메뉴. 디자이너 메뉴가 아니면 빈 배열
+ */
+export function findShortcutMenuList(
+  menuList: MenuType[],
+  activeGroup?: MenuType,
+): MenuType[] {
+  // 디자이너 메뉴가 아니면 바로가기를 두지 않음
+  if (!isDesignerMenu(activeGroup)) return [];
+
+  return menuList
+    .filter((group) => group !== activeGroup)
+    .flatMap((group) => group.children?.slice(0, 1) ?? []);
+}
+
+/**
  * 메뉴에 연결된 화면 중 URL이 같은 화면을 찾는다.
  *
  * @param menu 메뉴
@@ -169,4 +222,16 @@ export function findPrimaryScreen(menu: MenuType) {
   const primaryScreen = menu.screens?.find((screen) => screen.primary === "Y");
 
   return primaryScreen ?? menu.screens?.[0];
+}
+
+/**
+ * 메뉴 트리에서 맨 앞 메뉴의 대표 화면을 찾는다. 홈이 없는 사용자의 첫 화면으로 쓴다.
+ *
+ * @param menuList 메뉴 트리
+ * @returns 맨 앞 메뉴의 대표 화면. 메뉴가 없으면 `undefined`
+ */
+export function findFirstScreen(menuList: MenuType[]) {
+  const firstMenu = menuList[0]?.children?.[0];
+
+  return firstMenu && findPrimaryScreen(firstMenu);
 }

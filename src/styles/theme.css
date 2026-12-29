@@ -10,48 +10,74 @@
  */
 @theme {
   /* 기본 글자색 */
-  --color-text: #161a2e;
+  --color-text: #292327;
   /* 보조 글자색 */
-  --color-text-muted: #555c75;
+  --color-text-muted: #716970;
   /* 가장 옅은 글자색. 메뉴 그룹 제목, 단축키 안내 */
-  --color-text-subtle: #9098ae;
+  --color-text-subtle: #8c7f83;
   /* 화면 배경색 */
-  --color-bg: #f4f5fa;
+  --color-bg: #f8f7f5;
   /* 카드, 창, 버튼처럼 배경 위에 올라가는 면의 색 */
   --color-surface: #ffffff;
-  /* 면 위에서 살짝 들어가 보이는 색. 메뉴에 마우스를 올렸을 때, 빠른 이동 칸 */
-  --color-surface-soft: #f7f8fb;
+  /* 면 위에서 살짝 들어가 보이는 색. 메뉴에 마우스를 올렸을 때 */
+  --color-surface-soft: #faf8f7;
   /* 마우스를 올렸을 때 진해지는 면의 색 */
-  --color-surface-strong: #eef0f6;
+  --color-surface-strong: #f1edec;
   /* 테두리색 */
-  --color-border: #e8eaf1;
+  --color-border: #e8e3e2;
   /* 마우스를 올렸을 때의 테두리색 */
-  --color-border-strong: #d8dbe6;
+  --color-border-strong: #dcd5d5;
 
   /* 기본 강조색 */
-  --color-primary: #5160f0;
+  --color-primary: #5a233a;
   /* 기본 강조색에 마우스를 올렸을 때 */
-  --color-primary-hover: #4150e0;
+  --color-primary-hover: #772f4d;
   /* 연한 강조 바탕 */
-  --color-primary-soft: #eef0ff;
+  --color-primary-soft: #f5e6e8;
   /* 연한 강조 바탕에 마우스를 올렸을 때 */
-  --color-primary-soft-hover: #e2e5ff;
+  --color-primary-soft-hover: #eed9dc;
   /* 연한 바탕 위의 강조 글자색 */
-  --color-primary-ink: #2f3bb8;
+  --color-primary-ink: #5a233a;
+  /* 작은 표시의 강조색. 새 알림 점 */
+  --color-accent: #a05269;
+
+  /* 다음 예약 사진과 이어지는 살구색 바탕 */
+  --color-blush: #f2e2dc;
+  /* 예약 목록에서 다음 예약이 아닌 예약의 세로선 */
+  --color-sand: #e1cabe;
+
+  /* 네이버 예약 버튼 */
+  --color-green: #007e48;
+  /* 네이버 예약 버튼에 마우스를 올렸을 때 */
+  --color-green-hover: #006338;
+
+  /* 컬러 레시피의 1제 8-NB(내추럴 브라운) */
+  --color-mix-base: #67493d;
+  /* 컬러 레시피의 1제 8-MT(애쉬) */
+  --color-mix-ash: #948579;
+  /* 컬러 레시피의 2제 산화제 */
+  --color-mix-oxid: #e8e2da;
+
+  /* 진행 막대, 진행 원의 빈 부분 */
+  --color-track: #eee8e7;
+  /* 강조색으로 채운 카드 위의 진행 막대 */
+  --color-rose: #f4bac7;
+  /* 강조색으로 채운 카드 위의 진행 막대의 빈 부분 */
+  --color-rose-track: #884d62;
 
   /* 삭제처럼 되돌리기 어려운 작업의 색 */
-  --color-danger: #ef5468;
+  --color-danger: #bd4a33;
   /* 위험 색의 연한 바탕 */
-  --color-danger-soft: #fdecee;
+  --color-danger-soft: #fce8de;
   /* 위험 색의 글자색, 채운 버튼에 마우스를 올렸을 때 */
-  --color-danger-ink: #cf3349;
+  --color-danger-ink: #ac3e29;
 
   /* 성공을 알리는 색 (알림·확인창 type S) */
-  --color-success: #12b393;
+  --color-success: #3f7f70;
   /* 성공 색의 연한 바탕 */
-  --color-success-soft: #e4f6f1;
+  --color-success-soft: #e5f0eb;
   /* 성공 색의 글자색 */
-  --color-success-ink: #0b8a71;
+  --color-success-ink: #30675a;
 
   /* 주의를 알리는 색 (알림·확인창 type W) */
   --color-warning: #ee9b14;
@@ -75,9 +101,9 @@
   --color-sky-ink: #1d78c4;
 
   /* 토스트의 짙은 바탕 */
-  --color-toast: #1a1e35;
+  --color-toast: #292327;
   /* 토스트 바탕 위의 정보 아이콘 색 (토스트 type I) */
-  --color-toast-info: #a5b4fc;
+  --color-toast-info: #f4bac7;
   /* 토스트 바탕 위의 성공 아이콘 색 (토스트 type S) */
   --color-toast-success: #5eead4;
   /* 토스트 바탕 위의 주의 아이콘 색 (토스트 type W) */
@@ -85,7 +111,7 @@
   /* 토스트 바탕 위의 위험 아이콘 색 (토스트 type D) */
   --color-toast-danger: #fda4af;
 
-  /* 툴팁의 짙은 바탕. 토스트·코드 상자의 남색과 달리 푸른 기가 없는 무채색 */
+  /* 툴팁의 짙은 바탕. 무채색 */
   --color-tooltip: #18181b;
 
   /* 코드 상자의 짙은 바탕 */
@@ -110,28 +136,35 @@
   /* 달력의 토요일 글자색 */
   --color-saturday: #3a6ee8;
   /* 달력의 일요일·공휴일 글자색 */
-  --color-holiday: #e5475c;
+  --color-holiday: #a05269;
   /* 달력의 대체공휴일 꼬리표 바탕 */
-  --color-holiday-soft: #fdecee;
+  --color-holiday-soft: #f5e6e8;
 
   /* 창 뒤의 화면을 어둡게 덮는 색 */
-  --color-scrim: rgb(22 26 46 / 0.3);
+  --color-scrim: rgb(41 35 39 / 0.41);
 
   /* 입력칸, 버튼처럼 조작하는 요소의 둥근 모서리 */
-  --radius-control: 11px;
+  --radius-control: 12px;
   /* 알림창, 확인창, 업무 팝업의 둥근 모서리 */
-  --radius-layer: 22px;
+  --radius-layer: 20px;
   /* 알림·확인창 아이콘 상자의 둥근 모서리 */
   --radius-layer-icon: 14px;
   /* 목록 그리드처럼 화면 안에 놓는 카드의 둥근 모서리 */
-  --radius-card: 22px;
+  --radius-card: 20px;
+  /* 모바일에서 카드의 둥근 모서리 */
+  --radius-card-mo: 17px;
+
+  /* 화면의 기본 글자 크기 */
+  --text-body: 15px;
+  /* 보조 설명의 글자 크기 */
+  --text-small: 13px;
 
   /* 버튼 글자 크기 */
-  --text-control: 13.5px;
+  --text-control: 14px;
   /* 아주 작은 버튼 글자 크기 */
   --text-control-xs: 12px;
   /* 작은 버튼 글자 크기 */
-  --text-control-sm: 12.5px;
+  --text-control-sm: 13px;
   /* 아주 큰 버튼 글자 크기 */
   --text-control-xl: 15px;
   /* 알림창, 확인창, 업무 팝업의 제목 글자 크기 */
@@ -139,7 +172,7 @@
   /* 알림·확인창의 본문 글자 크기 */
   --text-layer-body: 13.5px;
   /* 배지 글자 크기 */
-  --text-badge: 11.5px;
+  --text-badge: 12px;
   /* 목록 그리드 본문 글자 크기 */
   --text-grid: 13.5px;
   /* 목록 그리드 제목 글자 크기 */
@@ -147,16 +180,27 @@
   /* 달력 칸의 공휴일 이름 글자 크기. 칸 너비에 4자까지 들어감 */
   --text-calendar-holiday: 10px;
 
+  /* 화면의 기본 자간. 한글 글꼴은 글자 사이가 넓어 좁힘 */
+  --tracking-body: -0.035em;
+  /* 화면 제목, 카드 제목의 자간 */
+  --tracking-title: -0.05em;
+  /* 숫자(number-text)의 자간 */
+  --tracking-number: -0.024em;
+
   /* 카드, 흰 버튼의 얕은 그림자. Tailwind 기본 shadow-sm을 덮어쓰지 않도록 이름을 따로 지정 */
-  --shadow-surface: 0 1px 2px rgb(22 26 46 / 0.04);
+  --shadow-surface: 0 1px 2px rgb(41 35 39 / 0.04);
   /* 기본 강조색으로 채운 버튼의 그림자 */
-  --shadow-primary:
-    0 6px 16px -7px rgb(81 96 240 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.18);
+  --shadow-primary: 0 1px 2px rgb(90 35 58 / 0.16);
   /* 화면 위에 떠 있는 창의 그림자. Tailwind 기본 shadow-lg를 덮어쓰지 않도록 이름을 따로 지정 */
-  --shadow-layer: 0 28px 70px -18px rgb(30 36 90 / 0.32);
+  --shadow-layer: 0 28px 70px -18px rgb(41 35 39 / 0.32);
 
   /* 기본 글꼴 */
-  --font-sans: system-ui, "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
+  --font-sans:
+    Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  /* 시각, 남은 시간, 매출처럼 크게 보여주는 숫자(number-text)의 글꼴 */
+  --font-number: Arial, sans-serif;
+  /* 로고 글꼴 */
+  --font-logo: Georgia, "Times New Roman", serif;
   /* 고정폭 글꼴 */
   --font-mono: ui-monospace, Consolas, monospace;
 
@@ -194,6 +238,11 @@
       background-color: var(--color-warning-soft);
     }
   }
+}
+
+/* 화면 맨 아래 역할 버튼(RoleSwitch)의 높이. 홈 막대가 있는 기기는 그 높이를 더함. 화면 아래에 붙는 요소가 이만큼 띄움 */
+@theme static {
+  --spacing-role: calc(3rem + env(safe-area-inset-bottom));
 }
 
 /* PC로 보는 화면 폭(Tailwind의 lg). 스크립트(layoutStore → useDevice)도 이 값을 읽으므로 쓰지 않아도 CSS 변수로 늘 내보냄(static) */

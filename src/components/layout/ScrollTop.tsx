@@ -15,7 +15,7 @@ const HIDE_DELAY_MS = 2000;
 /**
  * 맨 위로 버튼을 그린다. PC에서는 그리지 않는다.
  */
-export function ScrollTopMO() {
+export function ScrollTop() {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
@@ -63,7 +63,7 @@ export function ScrollTopMO() {
       aria-label="맨 위로"
       aria-hidden={!isVisible}
       tabIndex={isVisible ? 0 : -1}
-      className={`fixed right-4 bottom-24 z-30 grid size-11 place-items-center rounded-full border border-border bg-surface/95 text-text-muted shadow-layer backdrop-blur-md transition duration-400 ease-out lg:hidden ${visibleClass}`}
+      className={`fixed right-4 bottom-[calc(6rem+var(--spacing-role))] z-30 grid size-11 place-items-center rounded-full border border-border bg-surface/95 text-text-muted shadow-layer backdrop-blur-md transition duration-400 ease-out lg:hidden ${visibleClass}`}
       onClick={handleClick}
     >
       <Icon name="arrow-up" size="lg" />

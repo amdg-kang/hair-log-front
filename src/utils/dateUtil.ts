@@ -179,3 +179,73 @@ export function getDayCount(start: string, end: string) {
   );
   return diff + 1;
 }
+
+/** 요일 이름. `Date.getDay()`의 순서(일요일이 0) */
+const DAY_NM_LIST = ["일", "월", "화", "수", "목", "금", "토"];
+
+/**
+ * 날짜의 요일 이름을 구한다.
+ *
+ * @param value 날짜 (`yyyyMMdd`)
+ * @returns 요일 이름 (예: `수`)
+ */
+export function getDayNm(value: string) {
+  return DAY_NM_LIST[toDate(value).getDay()];
+}
+
+/**
+ * 그 날이 든 주의 월요일을 구한다.
+ *
+ * @param value 날짜 (`yyyyMMdd`)
+ * @returns 그 주 월요일 (`yyyyMMdd`)
+ */
+export function getWeekStart(value: string) {
+  // 한 주를 월요일에 시작하므로 일요일(0)은 월요일에서 6일 지난 날
+  const dayCount = (toDate(value).getDay() + 6) % 7;
+  return addDays(value, -dayCount);
+}
+
+/**
+ * 날짜를 요일까지 붙인 문장으로 보여준다. 월·일 앞의 0은 뺀다.
+ *
+ * @param value 날짜 (`yyyyMMdd`). 값이 없으면(`null`, `undefined`) 빈 문자열을 돌려줌
+ * @param year 연도를 붙일지 여부. 기본 `true`
+ * @returns 표시용 문자열 (예: `2027년 2월 3일 (수)`, 연도를 빼면 `2월 3일 (수)`)
+ */
+export function formatDateLong(value: string | null | undefined, year = true) {
+  // 서버가 빈 컬럼을 null로 내려주므로 값이 없으면 보여줄 것이 없음
+  if (!value) return "";
+
+  const yearText = year ? `${value.slice(0, 4)}년 ` : "";
+  const month = Number(value.slice(4, 6));
+  const day = Number(value.slice(6, 8));
+  return `${yearText}${month}월 ${day}일 (${getDayNm(value)})`;
+}
+
+/**
+ * 시각에 콜론을 넣어 보여준다.
+ *
+ * @param value 시각 (`HHmm`). 값이 없으면(`null`, `undefined`) 빈 문자열을 돌려줌
+ * @returns 표시용 문자열 (예: `14:00`)
+ */
+export function formatTime(value: string | null | undefined) {
+  // 서버가 빈 컬럼을 null로 내려주므로 값이 없으면 보여줄 것이 없음
+  if (!value) return "";
+
+  return `${value.slice(0, 2)}:${value.slice(2, 4)}`;
+}
+
+/**
+ * 초를 분과 초로 보여준다. 60분이 넘어도 시간으로 올리지 않는다.
+ *
+ * @param second 초. 값이 없으면(`null`, `undefined`) 빈 문자열을 돌려줌
+ * @returns 표시용 문자열 (예: `08:45`)
+ */
+export function formatSecond(second: number | null | undefined) {
+  // 0초는 보여줄 값이므로 값이 없을 때만 거름
+  if (second === null || second === undefined) return "";
+
+  const minuteText = String(Math.floor(second / 60)).padStart(2, "0");
+  const secondText = String(second % 60).padStart(2, "0");
+  return `${minuteText}:${secondText}`;
+}

@@ -55,7 +55,7 @@ export function Toast() {
     // 클릭을 막지 않도록 pointer-events-none. 모바일은 하단 탭바 위에 띄움
     <div
       role="status"
-      className={`pointer-events-none fixed bottom-24 left-1/2 z-110 flex max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-2 rounded-2xl bg-toast px-4 py-3 text-sm font-semibold text-white shadow-layer transition duration-300 ease-out lg:bottom-7 ${visibleClass}`}
+      className={`pointer-events-none fixed bottom-[calc(6rem+var(--spacing-role))] left-1/2 z-110 flex max-w-[calc(100%-2rem)] -translate-x-1/2 items-center gap-2 rounded-2xl bg-toast px-4 py-3 text-sm font-semibold text-white shadow-layer transition duration-300 ease-out lg:bottom-7 ${visibleClass}`}
     >
       {/* 처음 화면을 열었을 때는 문구가 없으므로 아이콘도 그리지 않음 */}
       {message && (

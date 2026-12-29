@@ -10,7 +10,7 @@ import { Icon } from "@/components/common/Icon";
 /**
  * 배지 색.
  *
- * - `primary`: 기본 강조색. 시스템 역할
+ * - `primary`: 기본 강조색. 건수, 안내, 시스템 역할
  * - `success`: 활성, 실시간
  * - `warning`: 탈퇴 예정
  * - `danger`: 정지
@@ -22,7 +22,7 @@ export type BadgeColorType =
 
 /** `Badge`의 props. 그 밖의 `<span>` 속성도 그대로 받음 */
 type BadgeProps = Omit<ComponentProps<"span">, "color"> & {
-  /** 색. 기본 `gray` */
+  /** 색. 기본 `primary` */
   color?: BadgeColorType;
 
   /** 글자 앞에 작은 점을 두는지 여부. 기본 `false` */
@@ -38,7 +38,7 @@ type BadgeProps = Omit<ComponentProps<"span">, "color"> & {
 
 /** 모든 배지에 공통인 클래스 */
 const BASE_CLASS =
-  "inline-flex shrink-0 items-center justify-center gap-1.25 whitespace-nowrap rounded-full text-badge font-semibold";
+  "inline-flex shrink-0 items-center justify-center gap-1.25 whitespace-nowrap rounded-full text-badge font-bold";
 
 /** 색별 바탕색과 글자색 */
 const COLOR_CLASS: Record<BadgeColorType, string> = {
@@ -55,7 +55,7 @@ const COLOR_CLASS: Record<BadgeColorType, string> = {
  * 공통 배지를 그린다.
  *
  * @param props 배지 속성
- * @param props.color 색. 기본 `gray`
+ * @param props.color 색. 기본 `primary`
  * @param props.dot 글자 앞에 작은 점을 두는지 여부
  * @param props.icon 글자 앞에 둘 아이콘 이름
  * @param props.className 배치(바깥 여백, 정렬)에 쓸 클래스
@@ -66,7 +66,7 @@ const COLOR_CLASS: Record<BadgeColorType, string> = {
  * <Badge color="primary" icon="plus" aria-label="추가" />
  */
 export function Badge({
-  color = "gray",
+  color = "primary",
   dot = false,
   icon,
   className = "",
@@ -75,8 +75,8 @@ export function Badge({
 }: BadgeProps) {
   const isIconOnly = icon !== undefined && children == null;
 
-  // 아이콘만 있으면 22px 원, 글자가 있으면 좌우 여백을 둔 알약
-  const shapeClass = isIconOnly ? "size-5.5" : "h-5.5 px-2";
+  // 아이콘만 있으면 22px 원, 글자가 있으면 28px 높이에 좌우 여백을 둔 알약
+  const shapeClass = isIconOnly ? "size-5.5" : "h-7 px-2.75";
 
   // 아이콘만 있는 배지는 화면 낭독기가 aria-label을 이미지 이름으로 읽게 함
   const role = isIconOnly ? "img" : undefined;

@@ -15,8 +15,9 @@ import { Tooltip } from "@/components/common/Tooltip";
  * - `fill`: 기본 강조색 채움
  * - `soft`: 연한 강조 바탕
  * - `ghost`: 투명 바탕, 아이콘만 두는 자리
+ * - `green`: 녹색 채움. 네이버 예약으로 이어지는 버튼에만 씀. `action`을 줘도 색은 늘 녹색
  */
-export type ButtonVariantType = "line" | "fill" | "soft" | "ghost";
+export type ButtonVariantType = "line" | "fill" | "soft" | "ghost" | "green";
 
 /** 버튼이 하는 작업의 종류. 기본 아이콘, 색(톤), 모양을 정함 */
 export type ButtonActionType =
@@ -36,13 +37,12 @@ export type ButtonActionType =
 /**
  * 버튼 색의 톤. 모양(`variant`)과 함께 실제 색을 정함.
  *
- * - `neutral`: 기본 (회색)
- * - `primary`: 강조 (주 작업)
+ * - `primary`: 기본 강조색. 따로 정하지 않은 모든 버튼
  * - `danger`: 위험 (삭제)
  */
-type ButtonToneType = "neutral" | "primary" | "danger";
+type ButtonToneType = "primary" | "danger";
 
-/** 버튼 크기. `xs` 28px, `sm` 32px, `md` 38px, `lg` 44px, `xl` 52px */
+/** 버튼 크기. `xs` 28px, `sm` 32px, `md` 38px, `lg` 46px, `xl` 52px */
 export type ButtonSizeType = "xs" | "sm" | "md" | "lg" | "xl";
 
 /** `Button`의 props. 그 밖의 `<button>` 속성도 그대로 받음. `aria-busy`는 `loading`이 정함 */
@@ -96,50 +96,42 @@ type ButtonGroupProps = ComponentProps<"div"> & {
  * 비활성 버튼은 마우스 반응을 막음. 처리 중인 버튼은 처리 중 커서가 보이도록 마우스 반응을 남김
  */
 const BASE_CLASS =
-  "relative inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap border font-semibold transition duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:not-aria-busy:pointer-events-none aria-busy:cursor-progress";
+  "relative inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap border font-bold transition duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:not-aria-busy:pointer-events-none aria-busy:cursor-progress";
 
-/** 모양 × 톤별 색. `action`이 없으면 모양의 기본 톤(`VARIANT_TONE`)을 씀 */
+/** 녹색 버튼의 색. 톤과 상관없이 같음 */
+const GREEN_CLASS =
+  "border-transparent bg-green text-white enabled:hover:bg-green-hover";
+
+/** 모양 × 톤별 색. `action`이 없으면 `primary` 톤을 씀 */
 const COLOR_CLASS: Record<ButtonVariantType, Record<ButtonToneType, string>> = {
   line: {
-    neutral:
-      "border-border bg-surface text-text-muted shadow-surface enabled:hover:border-border-strong enabled:hover:text-text",
     primary:
       "border-border bg-surface text-primary-ink shadow-surface enabled:hover:border-transparent enabled:hover:bg-primary-soft",
     danger:
       "border-border bg-surface text-danger-ink shadow-surface enabled:hover:border-transparent enabled:hover:bg-danger-soft",
   },
   fill: {
-    neutral:
-      "border-transparent bg-text-muted text-white enabled:hover:bg-text",
     primary:
       "border-transparent bg-primary text-white shadow-primary enabled:hover:bg-primary-hover",
     danger:
       "border-transparent bg-danger text-white enabled:hover:bg-danger-ink",
   },
   soft: {
-    neutral:
-      "border-transparent bg-surface-strong text-text enabled:hover:bg-border",
     primary:
       "border-transparent bg-primary-soft text-primary-ink enabled:hover:bg-primary-soft-hover",
     danger:
       "border-transparent bg-danger-soft text-danger-ink enabled:hover:bg-danger enabled:hover:text-white",
   },
   ghost: {
-    neutral:
-      "border-transparent bg-transparent text-text-muted enabled:hover:bg-surface-strong enabled:hover:text-text",
     primary:
       "border-transparent bg-transparent text-primary-ink enabled:hover:bg-primary-soft",
     danger:
       "border-transparent bg-transparent text-danger-ink enabled:hover:bg-danger-soft",
   },
-};
-
-/** `action`이 없을 때 모양별 기본 톤 */
-const VARIANT_TONE: Record<ButtonVariantType, ButtonToneType> = {
-  line: "neutral",
-  fill: "primary",
-  soft: "primary",
-  ghost: "neutral",
+  green: {
+    primary: GREEN_CLASS,
+    danger: GREEN_CLASS,
+  },
 };
 
 /** 글자가 있는 버튼의 크기별 높이, 여백, 글자 크기 */
@@ -147,7 +139,7 @@ const TEXT_SIZE_CLASS: Record<ButtonSizeType, string> = {
   xs: "h-7 rounded-md px-2 text-control-xs",
   sm: "h-8 rounded-lg px-2.75 text-control-sm",
   md: "h-9.5 rounded-control px-3.5 text-control",
-  lg: "h-11 rounded-control px-3.5 text-control",
+  lg: "h-11.5 rounded-control px-4.25 text-control",
   xl: "h-13 rounded-control px-5 text-control-xl",
 };
 
@@ -156,7 +148,7 @@ const ICON_SIZE_CLASS: Record<ButtonSizeType, string> = {
   xs: "size-7 rounded-md",
   sm: "size-8 rounded-lg",
   md: "size-9.5 rounded-control",
-  lg: "size-11 rounded-control",
+  lg: "size-11.5 rounded-control",
   xl: "size-13 rounded-control",
 };
 
@@ -165,7 +157,7 @@ const GHOST_ICON_SIZE_CLASS: Record<ButtonSizeType, string> = {
   xs: "size-6 rounded-md",
   sm: "size-7.5 rounded-lg",
   md: "size-9 rounded-control",
-  lg: "size-11 rounded-control",
+  lg: "size-11.5 rounded-control",
   xl: "size-13 rounded-control",
 };
 
@@ -187,20 +179,20 @@ const GHOST_BUTTON_ICON_SIZE: Record<ButtonSizeType, IconSizeType> = {
   xl: "xl",
 };
 
-/** 작업 종류별 톤. 조회·저장은 강조, 삭제는 위험, 나머지는 기본 */
+/** 작업 종류별 톤. 삭제만 위험, 나머지는 기본 강조색 */
 const ACTION_TONE: Record<ButtonActionType, ButtonToneType> = {
   search: "primary",
-  add: "neutral",
-  update: "neutral",
+  add: "primary",
+  update: "primary",
   delete: "danger",
-  addRow: "neutral",
-  deleteRow: "neutral",
+  addRow: "primary",
+  deleteRow: "primary",
   save: "primary",
-  cancel: "neutral",
-  reset: "neutral",
-  restore: "neutral",
-  download: "neutral",
-  upload: "neutral",
+  cancel: "primary",
+  reset: "primary",
+  restore: "primary",
+  download: "primary",
+  upload: "primary",
 };
 
 /** 작업 종류별 기본 모양. 조회·저장만 채움 */
@@ -251,8 +243,8 @@ const ALIGN_CLASS: Record<NonNullable<ButtonGroupProps["align"]>, string> = {
  * @returns 색 클래스
  */
 function getColorClass(variant: ButtonVariantType, action?: ButtonActionType) {
-  // 작업 종류가 있으면 그 톤, 없으면 모양의 기본 톤
-  const tone = action ? ACTION_TONE[action] : VARIANT_TONE[variant];
+  // 작업 종류가 있으면 그 톤, 없으면 기본 강조색
+  const tone = action ? ACTION_TONE[action] : "primary";
 
   return COLOR_CLASS[variant][tone];
 }
@@ -297,6 +289,7 @@ function getSizeClass(
  * <Button action="save" onClick={handleSave}>저장</Button>
  * <Button action="delete">삭제</Button>
  * <Button variant="ghost" size="sm" icon="pencil" aria-label="수정" />
+ * <Button variant="green" size="lg" icon="calendar">네이버 예약</Button>
  */
 export function Button({
   variant: variantProp,
